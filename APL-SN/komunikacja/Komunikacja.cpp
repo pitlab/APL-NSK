@@ -371,17 +371,21 @@ CKomunikacja::CKomunikacja()
 	m_strNazwyZmiennychTele[TID_SYMUL_KAT_THE] = "Symul.k¹t Theta";	//k¹t pochylenia uzyskany przez ca³kowanie prêdkosci k¹towej Q
 	m_strNazwyZmiennychTele[TID_SYMUL_KAT_PSI] = "Symul.k¹t Psi";	//k¹t odchylenia uzyskany przez ca³kowanie prêdkosci k¹towej R
 
-	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_Y0] = "Kalm.K¹tów.Y[0]";	//innowacja kata Phi
-	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_Y1] = "Kalm.K¹tów.Y[1]";	//innowacja kata Theta
-	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_Y2] = "Kalm.K¹tów.Y[2]";	//innowacja kata Psi
-
-	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_K60] = "Kalm.K¹tów.K[6][0]";	//wzmocnienie biasu Z
-	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_K61] = "Kalm.K¹tów.K[6][1]";	//wzmocnienie biasu Z
-	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_K62] = "Kalm.K¹tów.K[6][2]";	//wzmocnienie biasu Z
-
-	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_DBZ0] = "Kalm.K¹tów.dbZ0";		//zmiana biasu od akcelerometru
-	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_DBZ1] = "Kalm.K¹tów.dbZ1";		//zmiana biasu od akcelerometru
-	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_DBZ2] = "Kalm.K¹tów.dbZ2";		//zmiana biasu od akcelerometru
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_KA10] = "Kalm.K¹tów.Kacc1[0]";	//wzmocnienie akcelerometru 1
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_KA11] = "Kalm.K¹tów.Kacc1[1]";
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_KA12] = "Kalm.K¹tów.Kacc1[2]";
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_KA20] = "Kalm.K¹tów.Kacc2[0]";	//wzmocnienie akcelerometru 2
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_KA21] = "Kalm.K¹tów.Kacc2[1]";
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_KA22] = "Kalm.K¹tów.Kacc2[2]";
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_KM10] = "Kalm.K¹tów.Kmag1[0]";	//wzmocnienie magnetometru 1
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_KM11] = "Kalm.K¹tów.Kmag1[1]";
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_KM12] = "Kalm.K¹tów.Kmag1[2]";
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_KM20] = "Kalm.K¹tów.Kmag2[0]";	//wzmocnienie magnetometru 2
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_KM21] = "Kalm.K¹tów.Kmag2[1]";
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_KM22] = "Kalm.K¹tów.Kmag2[2]";
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_KM30] = "Kalm.K¹tów.Kmag3[0]";	//wzmocnienie magnetometru 3
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_KM31] = "Kalm.K¹tów.Kmag3[1]";
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_KM32] = "Kalm.K¹tów.Kmag3[2]";
 }
 
 
