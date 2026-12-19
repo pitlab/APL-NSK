@@ -1,6 +1,8 @@
 #include "pch.h"
 #include "MapaWysokosciowaDoc.h"
 #include "KodyBledow.h"
+#include "sys_def_wspolny.h"
+
 
 /*
 Nazwa mapy np. M-34-101-A-a-2-1 sk³ada siê z kilku pól, których znaczenie jest nastepujace:
@@ -83,11 +85,11 @@ void CMapaWysokosciowaDoc::Serialize(CArchive& ar)
 
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
-// Analizuje otwarty log, wyciaga z niego dane i pakuje do struktury stZmiennaLogu_t
+// Analizuje otwart¹ mapê, wyciaga z niej dane i pakuje do struktury stNumerycznyModelTerenu_t
 // Parametry:
-//  *chBufor - wskaŸnik na tablicê snaków logu
-//  nRozmiar - rozmiar logu do analizy
-//  vLogu - wektor logu, do którego wpisywane s¹ zdekodowane wartoœci
+//  *chBufor - wskaŸnik na mapê
+//  nRozmiar - rozmiar do analizy
+//  stNMT - struktura mapy
 // zwraca: kod b³êdu
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 uint8_t CMapaWysokosciowaDoc::Analizuj(uint8_t* cBufor, UINT nRozmiar, stNumerycznyModelTerenu_t* stNMT)
@@ -222,7 +224,7 @@ uint8_t CMapaWysokosciowaDoc::ZnajdŸS¹siada(stGodloNMT_t* stGod³o, int8_t cdX, i
 	stGodloNMT_t stNoweGod³o;
 
 	//Tworzenie nazwy zaczynam od koñca
-	stGod³o->cArkusz6k + cdX + cdY;
+	stGod³o->cArkusz6k += cdX + cdY;
 	while (stGod³o->cArkusz6k > 4)
 	{
 		stGod³o->cArkusz6k -= 2;
@@ -277,6 +279,7 @@ uint8_t CMapaWysokosciowaDoc::PobierzS¹siedni¹LiczbêGod³a(uint8_t cLiczba, int8_
 
 
 
+///////////////////////////////////////////////////////////////////////////////////////////////////
 // Funkcja znajduje s¹siedni element literowy god³a odpowiadajacy skalom 25k i 50k
 // Parametry:
 //  cLiczba - indeks literowy dopowiadajacy skalom 25k i 50k god³a
@@ -318,3 +321,48 @@ uint8_t CMapaWysokosciowaDoc::PobierzS¹siedni¹LiterêGod³a(uint8_t cLitera, int8_
 }
 
 
+///////////////////////////////////////////////////////////////////////////////////////////////////
+// Konwersja zw wspó³rzêdnych elipsoidalnych GNSS na wspó³rzedne p³askie PL-2000
+// Parametry:
+//  dDlugoscGeo, dSzerokoscGeo - wspó³rzêdna z GNSS
+//  dXPó³n, dXWsch - wspó³rzêdne PL-2000
+// zwraca: kod b³êdu
+///////////////////////////////////////////////////////////////////////////////////////////////////
+uint8_t CMapaWysokosciowaDoc::ZamieñGNSSnaPL2000d(double dDlugoscGeo, double dSzerokoscGeo, double* dXPó³n, double* dYWsch)
+{
+	uint8_t cB³¹d = ERR_OK;
+	uint8_t cNumerStrefy;	//w Polsce znajduj¹ siê 4 strefy o szerokoœci 3°: 5 dla 15°, 6 dla 18°, 7 dla 21° i 8 dla 24°
+	double dRó¿nicaSzerokoœciL;	//ró¿nica szerokosci geograficznej od szerokosci strefy
+	double dD³ugoœæLukuPo³udnika;
+	double dPromieñKrzywiznyElipsoidyN;
+	double dTanFi = tan(dDlugoscGeo);
+	double dTanFi2 = pow(dTanFi, 2);
+	double dTanFi4 = pow(dTanFi, 4);
+	double dSinFi = sin(dDlugoscGeo);
+	double dCosFi = cos(dDlugoscGeo);
+	double dCosFi3 = pow(dCosFi, 3);
+	double dCosFi5 = pow(dCosFi, 5);
+	double dCosFi7 = pow(dCosFi, 7);
+	double dEtaKwadrat = MIMOSROD_GRS80_EP2 * pow(dCosFi, 2);
+
+	//wybierz strefê. Przelicz szerokoœæ na stopnie i podziel przez szerokoœæ strefy
+	cNumerStrefy = (uint8_t)(dSzerokoscGeo * RAD2DEG / SZEROKOSC_STREFY_PL2000);
+	dRó¿nicaSzerokoœciL = dSzerokoscGeo - (cNumerStrefy * SZEROKOSC_STREFY_PL2000 * DEG2RAD);	//wynik w radianach
+
+	dD³ugoœæLukuPo³udnika = POLOS_WIELKA_ELIPSOIDY_GRS80 * (WSP_A0 * dDlugoscGeo - WSP_A2 * sin(2 * dDlugoscGeo) + WSP_A4 * sin(4 * dDlugoscGeo) - WSP_A6 * sin(6 * dDlugoscGeo) + WSP_A8 * sin(8 * dDlugoscGeo));
+	dPromieñKrzywiznyElipsoidyN = POLOS_WIELKA_ELIPSOIDY_GRS80 / sqrt(1 - MIMOSROD_GRS80_E2 * pow(sin(dDlugoscGeo), 2));
+
+	//obliczenie surowych wspó³rzêdnych X i Y
+	double dX = dD³ugoœæLukuPo³udnika + (dPromieñKrzywiznyElipsoidyN * dSinFi * dCosFi / 2) * pow(dRó¿nicaSzerokoœciL, 2) + (dPromieñKrzywiznyElipsoidyN * dSinFi * dCosFi3 / 24) *
+		(5.0 - dTanFi2 + 9 * dEtaKwadrat + 4 * pow(dEtaKwadrat, 2)) * pow(dRó¿nicaSzerokoœciL, 4) +
+		dPromieñKrzywiznyElipsoidyN * dSinFi * dCosFi5 / 720 * (61.0 - 58 * dTanFi2 + dTanFi4 + 270 * dEtaKwadrat - 330 * dTanFi2 * dEtaKwadrat) * pow(dRó¿nicaSzerokoœciL, 6);
+
+	double dY = dPromieñKrzywiznyElipsoidyN * dRó¿nicaSzerokoœciL * dCosFi + dPromieñKrzywiznyElipsoidyN * dCosFi3 / 6 * (1.0 - dTanFi2 + dEtaKwadrat) * pow(dRó¿nicaSzerokoœciL, 3) +
+		dPromieñKrzywiznyElipsoidyN * dCosFi5 / 120 * (5.0 - 18 * dTanFi2 + dTanFi4 + 14 * dEtaKwadrat - 58 * dTanFi2 * dEtaKwadrat) * pow(dRó¿nicaSzerokoœciL, 5) +
+		dPromieñKrzywiznyElipsoidyN * dCosFi7 / 5040 * (61.0 - 479 * dTanFi2 + 179 * dTanFi4 - pow(dTanFi, 6)) * pow(dRó¿nicaSzerokoœciL, 7);
+
+	//finalne wspó³rzêdne X i Y uk³adu PL-2000
+	*dXPó³n = SKALA_ODWZOROWANIA_M0 * dX;
+	*dYWsch = SKALA_ODWZOROWANIA_M0 * dY;
+	return cB³¹d;
+}

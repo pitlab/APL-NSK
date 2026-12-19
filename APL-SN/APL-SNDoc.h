@@ -2,7 +2,7 @@
 // APL-SNDoc.h: interfejs klasy CAPLSNDoc
 #include "AnalizatorLogu.h"
 #include "sys_def_wspolny.h"
-#include "MapaWysokosciowa.h"
+#include "MapaWysokosciowaDoc.h"
 //
 
 #pragma once
@@ -30,8 +30,8 @@ public:
 	virtual BOOL OnNewDocument();
 	virtual void Serialize(CArchive& ar);
 	CAnalizatorLogu m_cAnalizatorLogu;
-	MapaWysokosciowa m_cMapaWysokosciowa;
-	MapaWysokosciowa::stNumerycznyModelTerenu_t m_stNMT;
+	CMapaWysokosciowaDoc m_cMapaWysokosciowa;
+	CMapaWysokosciowaDoc::stNumerycznyModelTerenu_t m_stNMT;
 	std::vector <CAnalizatorLogu::stZmiennaLogu_t> m_vLog;		//zmienna przechowująca odczytany log
 
 	BOOL m_bOdczytanoLog;

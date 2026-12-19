@@ -138,23 +138,22 @@ CKomunikacja::CKomunikacja()
 	m_strNazwyZmiennychTele[TID_SERWO15]			= "Serwo kan.15 [us]";
 	m_strNazwyZmiennychTele[TID_SERWO16]			= "Serwo kan.16 [us]";
 
-	m_strNazwyZmiennychTele[TID_BSP_AKCELX]			= "Przyspiesz.X BSP [m/s2]";
-	m_strNazwyZmiennychTele[TID_BSP_AKCELY]			= "Przyspiesz.Y BSP [m/s2]";
-	m_strNazwyZmiennychTele[TID_BSP_AKCELZ]			= "Przyspiesz.Z BSP [m/s2]";
-	m_strNazwyZmiennychTele[TID_BSP_ZYROP]			= "Predkoœæ k¹towa P BSP";
-	m_strNazwyZmiennychTele[TID_BSP_ZYROQ]			= "Predkoœæ k¹towa Q BSP";
-	m_strNazwyZmiennychTele[TID_BSP_ZYROR]			= "Predkoœæ k¹towa R BSP";
-	m_strNazwyZmiennychTele[TID_BSP_MAGNEX]			= "Pole magn. X BSP [uT]";
-	m_strNazwyZmiennychTele[TID_BSP_MAGNEY]			= "Pole magn. Y BSP [uT]";
-	m_strNazwyZmiennychTele[TID_BSP_MAGNEZ]			= "Pole magn. Z BSP [uT]";
+	m_strNazwyZmiennychTele[TID_BSP_AKCELX]			= "Przyspiesz BSP X [m/s2]";
+	m_strNazwyZmiennychTele[TID_BSP_AKCELY]			= "Przyspiesz BSP Y [m/s2]";
+	m_strNazwyZmiennychTele[TID_BSP_AKCELZ]			= "Przyspiesz BSP Z [m/s2]";
+	m_strNazwyZmiennychTele[TID_BSP_ZYROP]			= "Predk.k¹towa BSP P [rad/s]";
+	m_strNazwyZmiennychTele[TID_BSP_ZYROQ]			= "Predk.k¹towa BSP Q [rad/s]";
+	m_strNazwyZmiennychTele[TID_BSP_ZYROR]			= "Predk.k¹towa BSP R [rad/s]";
+	m_strNazwyZmiennychTele[TID_BSP_MAGNEX]			= "Pole magn.BSP X [uT]";
+	m_strNazwyZmiennychTele[TID_BSP_MAGNEY]			= "Pole magn.BSP Y [uT]";
+	m_strNazwyZmiennychTele[TID_BSP_MAGNEZ]			= "Pole magn.BSP Z [uT]";
 
-	m_strNazwyZmiennychTele[TID_BSP_IMUX]			= "K¹t Phi BSP";
-	m_strNazwyZmiennychTele[TID_BSP_IMUY]			= "K¹t Theta BSP";
-	m_strNazwyZmiennychTele[TID_BSP_IMUZ]			= "K¹t Psi BSP";
-	m_strNazwyZmiennychTele[TID_BSP_KURS]			= "Kurs geograficzny [rad]";
-	m_strNazwyZmiennychTele[TID_BSP_AGL]			= "Wysokoœæ AGL BSP [m]";
-	m_strNazwyZmiennychTele[TID_BSP_AMSL]			= "Wysokoœæ AMSL BSP [m]";
-	m_strNazwyZmiennychTele[TID_BSP_IAS]			= "Prêdkoœæ IAS BSP [m/s]";
+	m_strNazwyZmiennychTele[TID_BSP_KAT_PRZE]		= "K¹t BSP Phi [rad]";			//przefiltrowany k¹t przechylenia
+	m_strNazwyZmiennychTele[TID_BSP_KAT_POCH]		= "K¹t BSP Theta [rad]";		//przefiltrowany k¹t pochylenia
+	m_strNazwyZmiennychTele[TID_BSP_KAT_ODCH]		= "K¹t BSP Psi [rad]";			//przefiltrowany k¹t odchylenia
+	m_strNazwyZmiennychTele[TID_BSP_AGL]			= "Wysokoœæ BSP AGL [m]";
+	m_strNazwyZmiennychTele[TID_BSP_AMSL]			= "Wysokoœæ BSP AMSL [m]";
+	m_strNazwyZmiennychTele[TID_BSP_IAS]			= "Prêdkoœæ BAS IAS [m/s]";
 	m_strNazwyZmiennychTele[TID_BSP_PRED_POLN]		= "Sk³adowa pó³n.prêdk.BSP";
 	m_strNazwyZmiennychTele[TID_BSP_PRED_WSCH]		= "Sk³adowa wsch.prêdk.BSP";
 	m_strNazwyZmiennychTele[TID_BSP_PRED_WDOL]		= "Sk³adowa prêdk. BSP w dó³";
@@ -341,9 +340,12 @@ CKomunikacja::CKomunikacja()
 	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_X1] = "Kalm.K¹tów X[1]";	//kwaternion x
 	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_X2] = "Kalm.K¹tów X[2]";	//kwaternion y
 	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_X3] = "Kalm.K¹tów X[3]";	//kwaternion z
-	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_X4] = "Kalm.K¹tów X[4]";	//bias ¿yro P
-	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_X5] = "Kalm.K¹tów X[5]";	//bias ¿yro Q
-	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_X6] = "Kalm.K¹tów X[6]";	//bias ¿yro R
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_X4] = "Kalm.K¹tów X[4]";	//bias ¿yro 1P
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_X5] = "Kalm.K¹tów X[5]";	//bias ¿yro 1Q
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_X6] = "Kalm.K¹tów X[6]";	//bias ¿yro 1R
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_X7] = "Kalm.K¹tów X[7]";	//bias ¿yro 2P
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_X8] = "Kalm.K¹tów X[8]";	//bias ¿yro 2Q
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_X9] = "Kalm.K¹tów X[9]";	//bias ¿yro 2R
 
 	m_strNazwyZmiennychTele[TID_KALMAN_KAL_MAG_X0] = "Kalm.Kal.Mag.X[0]";	//k¹t obrotu Phi wektora mag
 	m_strNazwyZmiennychTele[TID_KALMAN_KAL_MAG_X1] = "Kalm.Kal.Mag.X[1]";	//k¹t obrotu Theta wektora mag
@@ -386,6 +388,22 @@ CKomunikacja::CKomunikacja()
 	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_KM30] = "Kalm.K¹tów.Kmag3[0]";	//wzmocnienie magnetometru 3
 	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_KM31] = "Kalm.K¹tów.Kmag3[1]";
 	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_KM32] = "Kalm.K¹tów.Kmag3[2]";
+
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_YA10] = "Kalm.K¹tów.Yacc1[0]";	//innowacja akcelerometru 1 X
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_YA11] = "Kalm.K¹tów.Yacc1[1]";	//innowacja akcelerometru 1 Y
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_YA12] = "Kalm.K¹tów.Yacc1[2]";	//innowacja akcelerometru 1 Z
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_YA20] = "Kalm.K¹tów.Yacc2[0]";	//innowacja akcelerometru 2 X
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_YA21] = "Kalm.K¹tów.Yacc2[1]";	//innowacja akcelerometru 2 Y
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_YA22] = "Kalm.K¹tów.Yacc2[2]";	//innowacja akcelerometru 2 Z
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_YM10] = "Kalm.K¹tów.Ymag1[0]";	//innowacja magnetometru 1 X
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_YM11] = "Kalm.K¹tów.Ymag1[1]";	//innowacja magnetometru 1 Y
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_YM12] = "Kalm.K¹tów.Ymag1[2]";	//innowacja magnetometru 1 Z
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_YM20] = "Kalm.K¹tów.Ymag2[0]";	//innowacja magnetometru 2 X
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_YM21] = "Kalm.K¹tów.Ymag2[1]";	//innowacja magnetometru 2 Y
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_YM22] = "Kalm.K¹tów.Ymag2[2]";	//innowacja magnetometru 2 Z
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_YM30] = "Kalm.K¹tów.Ymag3[0]";	//innowacja magnetometru 3 X
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_YM31] = "Kalm.K¹tów.Ymag3[1]";	//innowacja magnetometru 3 Y
+	m_strNazwyZmiennychTele[TID_KALMAN_KATOW_YM32] = "Kalm.K¹tów.Ymag3[2]";	//innowacja magnetometru 3 Z
 }
 
 

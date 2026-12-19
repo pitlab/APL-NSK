@@ -215,7 +215,6 @@
     <ClInclude Include="KonfigPID.h" />
     <ClInclude Include="KonfiguracjaFFT.h" />
     <ClInclude Include="konfig_fram.h" />
-    <ClInclude Include="MapaWysokosciowa.h" />
     <ClInclude Include="MapaWysokosciowaDoc.h" />
     <ClInclude Include="MapaWysokosciowaView.h" />
     <ClInclude Include="MixerDlg.h" />
@@ -264,7 +263,6 @@
     <ClCompile Include="komunikacja\Protokol.cpp" />
     <ClCompile Include="KonfigPID.cpp" />
     <ClCompile Include="KonfiguracjaFFT.cpp" />
-    <ClCompile Include="MapaWysokosciowa.cpp" />
     <ClCompile Include="MapaWysokosciowaDoc.cpp" />
     <ClCompile Include="MapaWysokosciowaView.cpp" />
     <ClCompile Include="MixerDlg.cpp" />

@@ -171,7 +171,7 @@ LRESULT CSfera3DView::OnDraw2d(WPARAM wParam, LPARAM lParam)
 	//okr¹g dla plaskiego obrotu
 	okrag.point.x = (float)rOkno.right / 2;
 	okrag.point.y = (float)rOkno.bottom / 2;
-	okrag.radiusX = okrag.radiusY = fSkala * NOMINALNE_MAGN * cosf(INKLINACJA_MAG);
+	okrag.radiusX = okrag.radiusY = fSkala * NOMINALNE_MAGN * cosf((float)INKLINACJA_MAG);
 	pRenderTarget->DrawEllipse(okrag, m_pBrushBlack);
 
 	//okr¹g dla zwyk³ego obrotu
