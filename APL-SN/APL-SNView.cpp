@@ -1371,7 +1371,7 @@ void CAPLSNView::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 // Parametry:
 //  nSBCode - komunikat okreslający sposobów zmiany położenia paska przewijania
 //  nPos - liczbowa wartość paska przewijania gdy był przeciagany w konkretne miejsce
-//  pScrollBar* - wskaxnik na nasek przewijania
+//  pScrollBar* - wskaźnik na pasek przewijania
 // zwraca: nic
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 void CAPLSNView::OnVScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
@@ -1409,7 +1409,7 @@ void CAPLSNView::OnVScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 // Parametry:
 //  nSBCode - komunikat okreslający sposobów zmiany położenia paska przewijania
 //  nPos - liczbowa wartość paska przewijania gdy był przeciagany w konkretne miejsce
-//  pScrollBar* - wskaxnik na nasek przewijania
+//  pScrollBar* - wskaxźnik na pasek przewijania
 // zwraca: nic
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 void CAPLSNView::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
@@ -1460,7 +1460,7 @@ void CAPLSNView::UstawScrollOdWidoku()
 	scrollInfo.nPage = m_nSzerokoscWykresu;
 	scrollInfo.fMask = SIF_ALL;
 	VERIFY(SetScrollInfo(SB_HORZ, &scrollInfo));
-	TRACE("BieżScroll=%d, MaxScroll=%d, Wykres=%d, zoom=%.3f\n", m_nBiezacyScrollPoziomo, m_nMaxScrollPoziomo, m_nSzerokoscWykresu, m_fZoomPoziomo);
+	//TRACE("BieżScroll=%d, MaxScroll=%d, Wykres=%d, zoom=%.3f\n", m_nBiezacyScrollPoziomo, m_nMaxScrollPoziomo, m_nSzerokoscWykresu, m_fZoomPoziomo);
 }
 
 

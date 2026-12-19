@@ -113,7 +113,7 @@ void CAPLSNDoc::Serialize(CArchive& ar)
 			{
 				//obsługa pliku logu
 				CArchive ar(&file, CArchive::load, ROZMIAR_BUFORA_ODCZYTU_LOGU, szBuf);
-				if (strNazwaPliku.Find(_T("asc"), 0) > 0)
+				if (strNazwaPliku.Find(_T("log"), 0) > 0)
 					do {
 						nOdczytano = ar.Read(chRead, ROZMIAR_BUFORA_ODCZYTU_LOGU);
 						m_cAnalizatorLogu.Analizuj(chRead, nOdczytano, m_vLog);

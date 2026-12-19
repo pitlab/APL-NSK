@@ -12,7 +12,7 @@ A - cztery s¹siednie obszary: w górnym wierszu A i B, w dolnym C i D
 a - cztery s¹siednie obszary: w górnym wierszu a i b, w dolnym c i d
 2 - cztery s¹siednie obszary: w górnym wierszu 1 i 2, w dolnym 3 i 4
 1 - cztery s¹siednie obszary o podzia³ce 1:10000: w górnym wierszu 1 i 2, w dolnym 3 i 4
-
+patrz: https://pl.wikipedia.org/wiki/Uk%C5%82ad_wsp%C3%B3%C5%82rz%C4%99dnych_2000
 */
 IMPLEMENT_DYNCREATE(CMapaWysokosciowaDoc, CDocument)
 
