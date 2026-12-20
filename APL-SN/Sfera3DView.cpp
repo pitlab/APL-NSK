@@ -102,12 +102,20 @@ LRESULT CSfera3DView::OnDraw2d(WPARAM wParam, LPARAM lParam)
 	GetClientRect(&rOkno);
 	CD2DSizeF promien;
 	CD2DPointF ptStart, ptStop;
+	CD2DPointF ptStart1, ptStop1;
+	CD2DPointF ptStart2, ptStop2;
+	CD2DPointF ptStart3, ptStop3;
 	int nOffsetY = 9 * rOkno.bottom / 10;
-	float wekt_we[3], wekt_wy[3], kat_obr[3] = { 0,0,0 };
+	float fK¹tObrotu[3] = {0, 0, 0};	//k¹t obrotu zadawany myszk¹
+	float fWektMag_We1[3], fWektMag_Wy1[3];		//dane magnetometru 1
+	float fWektMag_We2[3], fWektMag_Wy2[3];		//dane magnetometru 2
+	float fWektMag_We3[3], fWektMag_Wy3[3];		//dane magnetometru 3
 	float fDlugoscWektoraMagn;
 	double dBladDopasowania2D = 0;	//b³¹d dopasowania danych do równania okrêgu
 	CString strText;
 	size_t zRozmiar;
+	CComPtr<ID2D1SolidColorBrush> pBrush;
+	D2D1_COLOR_F color;
 
 	CSfera3DDoc* pDoc = (CSfera3DDoc*)GetDocument();
     ASSERT_VALID(pDoc);
@@ -131,6 +139,51 @@ LRESULT CSfera3DView::OnDraw2d(WPARAM wParam, LPARAM lParam)
 	pRenderTarget->DrawText(_T("Wykres biegunowy 3D magnetometru"), rObiekt, m_pBrushBlack, m_pTextFormatTytu³);
 	rObiekt = { rOkno.left + 15, 25, rOkno.right, 40 };
 	pRenderTarget->DrawText(_T("Obrót: PPM + mysz"), rObiekt, m_pBrushBlack, m_pTextFormatOpis);
+	rObiekt = { rOkno.left + 15, 40, rOkno.right, 55 };
+	pRenderTarget->DrawText(_T("Wiêkszy okr¹g: d³ugoœæ nominalna wektora magnetycznego"), rObiekt, m_pBrushBlack, m_pTextFormatOpis);
+	rObiekt = { rOkno.left + 15, 55, rOkno.right, 60 };
+	pRenderTarget->DrawText(_T("Mniejszy okr¹g: rzut wektora mag. na p³aszczyznê Ziemi"), rObiekt, m_pBrushBlack, m_pTextFormatOpis);
+
+	//rysuj legendê
+	rObiekt = { rOkno.left + 15, 80, rOkno.right, 95 };
+	pRenderTarget->DrawText(_T("Magnetometr 1"), rObiekt, m_pBrushBlack, m_pTextFormatOpis);
+	ptStart.x = ptStop.x = rOkno.left + 110;
+	ptStart.y = ptStop.y = 88;
+	pRT->CreateSolidColorBrush(color, &pBrush);
+	for (int n = 0; n < 50; n++)
+	{
+		color = UstawKolor(NOMINALNE_MAGN * (0.9f + n * 0.004), 1);
+		pBrush->SetColor(color);
+		ptStop.x += 2;
+		pRT->DrawLine(ptStart, ptStop, pBrush, 2.0);
+		ptStart = ptStop;
+	}
+
+	rObiekt = { rOkno.left + 15, 100, rOkno.right, 115 };
+	pRenderTarget->DrawText(_T("Magnetometr 2"), rObiekt, m_pBrushBlack, m_pTextFormatOpis);
+	ptStart.x = ptStop.x = rOkno.left + 110;
+	ptStart.y = ptStop.y = 108;
+	for (int n = 0; n < 50; n++)
+	{
+		color = UstawKolor(NOMINALNE_MAGN * (0.9f + n * 0.004), 2);
+		pBrush->SetColor(color);
+		ptStop.x += 2;
+		pRT->DrawLine(ptStart, ptStop, pBrush, 2.0);
+		ptStart = ptStop;
+	}
+
+	rObiekt = { rOkno.left + 15, 120, rOkno.right, 135 };
+	pRenderTarget->DrawText(_T("Magnetometr 3"), rObiekt, m_pBrushBlack, m_pTextFormatOpis);
+	ptStart.x = ptStop.x = rOkno.left + 110;
+	ptStart.y = ptStop.y = 128;
+	for (int n = 0; n < 50; n++)
+	{
+		color = UstawKolor(NOMINALNE_MAGN * (0.9f + n * 0.004), 3);
+		pBrush->SetColor(color);
+		ptStop.x += 2;
+		pRT->DrawLine(ptStart, ptStop, pBrush, 2.0);
+		ptStart = ptStop;
+	}
 
 	//rysuj uk³ad wspó³rzednych
 	int rozmiar = rOkno.bottom;
@@ -186,9 +239,9 @@ LRESULT CSfera3DView::OnDraw2d(WPARAM wParam, LPARAM lParam)
 	ptStart.y = (float)(rOkno.bottom - rozmiar) / 2;
 
 	//dodaj k¹t obrotu zadany myszk¹
-	kat_obr[0] = m_ptZmianaPozycjiMyszy.y * 0.005f;
-	kat_obr[1] = m_ptZmianaPozycjiMyszy.x * 0.005f;
-	kat_obr[2] = 0.0f;
+	fK¹tObrotu[0] = m_ptZmianaPozycjiMyszy.y * 0.005f;
+	fK¹tObrotu[1] = m_ptZmianaPozycjiMyszy.x * 0.005f;
+	fK¹tObrotu[2] = 0.0f;
 
 	//w³¹cz ochronê dostêpu do danych 
 	std::unique_lock<std::mutex> lock(getProtokol().m_mutexDanychTelemetrii, std::try_to_lock);
@@ -199,29 +252,60 @@ LRESULT CSfera3DView::OnDraw2d(WPARAM wParam, LPARAM lParam)
 
 		//pocz¹tek wykresu jest indeksem zerowym wektora
 		for (uint8_t i = 0; i < 3; i++)
-			wekt_we[i] = getProtokol().m_vDaneTelemetryczne[0].dane[TID_MAGNE1X + i];
+		{
+			fWektMag_We1[i] = getProtokol().m_vDaneTelemetryczne[0].dane[TID_MAGNE1X + i];
+			fWektMag_We2[i] = getProtokol().m_vDaneTelemetryczne[0].dane[TID_MAGNE2X + i];
+			fWektMag_We3[i] = getProtokol().m_vDaneTelemetryczne[0].dane[TID_MAGNE3X + i];
+		}
 
-		Obrot_wektora(wekt_we, wekt_wy, kat_obr);
-		ptStart.x = (float)(rOkno.right / 2) + (fSkala * wekt_wy[0]);
-		ptStart.y = (float)(rOkno.bottom / 2) - (fSkala * wekt_wy[1]);
+		Obrot_wektora(fWektMag_We1, fWektMag_Wy1, fK¹tObrotu);
+		ptStart1.x = (float)(rOkno.right / 2) + (fSkala * fWektMag_Wy1[0]);
+		ptStart1.y = (float)(rOkno.bottom / 2) - (fSkala * fWektMag_Wy1[1]);
+		Obrot_wektora(fWektMag_We2, fWektMag_Wy2, fK¹tObrotu);
+		ptStart2.x = (float)(rOkno.right / 2) + (fSkala * fWektMag_Wy2[0]);
+		ptStart2.y = (float)(rOkno.bottom / 2) - (fSkala * fWektMag_Wy2[1]);
+		Obrot_wektora(fWektMag_We3, fWektMag_Wy3, fK¹tObrotu);
+		ptStart3.x = (float)(rOkno.right / 2) + (fSkala * fWektMag_Wy3[0]);
+		ptStart3.y = (float)(rOkno.bottom / 2) - (fSkala * fWektMag_Wy3[1]);
 
 		for (size_t n = 1; n < zRozmiar; n++)
 		{
 			for (uint8_t i = 0; i < 3; i++)
-				wekt_we[i] = getProtokol().m_vDaneTelemetryczne[n].dane[TID_MAGNE1X + i];	//zg³asza wyj¹tek: naruszenie zasad dostêpu - po dodaniu mutexa chyba ju¿ nie
-			Obrot_wektora(wekt_we, wekt_wy, kat_obr);
-
-			ptStop.x = (float)(rOkno.right / 2) + (fSkala * wekt_wy[0]);
-			ptStop.y = (float)(rOkno.bottom / 2) - (fSkala * wekt_wy[1]);
-
-			CComPtr<ID2D1SolidColorBrush> pBrush;
+			{
+				fWektMag_We1[i] = getProtokol().m_vDaneTelemetryczne[n].dane[TID_MAGNE1X + i];	//zg³asza wyj¹tek: naruszenie zasad dostêpu - po dodaniu mutexa chyba ju¿ nie
+				fWektMag_We2[i] = getProtokol().m_vDaneTelemetryczne[n].dane[TID_MAGNE2X + i];
+				fWektMag_We3[i] = getProtokol().m_vDaneTelemetryczne[n].dane[TID_MAGNE3X + i];
+			}
+			Obrot_wektora(fWektMag_We1, fWektMag_Wy1, fK¹tObrotu);
+			ptStop1.x = (float)(rOkno.right / 2) + (fSkala * fWektMag_Wy1[0]);
+			ptStop1.y = (float)(rOkno.bottom / 2) - (fSkala * fWektMag_Wy1[1]);
+			Obrot_wektora(fWektMag_We2, fWektMag_Wy2, fK¹tObrotu);
+			ptStop2.x = (float)(rOkno.right / 2) + (fSkala * fWektMag_Wy2[0]);
+			ptStop2.y = (float)(rOkno.bottom / 2) - (fSkala * fWektMag_Wy2[1]);
+			Obrot_wektora(fWektMag_We3, fWektMag_Wy3, fK¹tObrotu);
+			ptStop3.x = (float)(rOkno.right / 2) + (fSkala * fWektMag_Wy3[0]);
+			ptStop3.y = (float)(rOkno.bottom / 2) - (fSkala * fWektMag_Wy3[1]);
+			
+			//mag1
 			fDlugoscWektoraMagn = getProtokol().m_vDaneTelemetryczne[n].dane[TID_DLUG_VMAG1];
-			D2D1_COLOR_F color = UstawKolor(fDlugoscWektoraMagn);
+			color = UstawKolor(fDlugoscWektoraMagn, 1);
+			pBrush->SetColor(color);
+			pRT->DrawLine(ptStart1, ptStop1, pBrush, 2.0);
+			ptStart1 = ptStop1;
 
-			pRT->CreateSolidColorBrush(color, &pBrush);
-			pRT->DrawLine(ptStart, ptStop, pBrush, 2.0);
-			ptStart.x = ptStop.x;
-			ptStart.y = ptStop.y;
+			//mag2
+			fDlugoscWektoraMagn = getProtokol().m_vDaneTelemetryczne[n].dane[TID_DLUG_VMAG2];
+			color = UstawKolor(fDlugoscWektoraMagn, 2);
+			pBrush->SetColor(color);
+			pRT->DrawLine(ptStart2, ptStop2, pBrush, 2.0);
+			ptStart2 = ptStop2;
+
+			//mag3
+			fDlugoscWektoraMagn = getProtokol().m_vDaneTelemetryczne[n].dane[TID_DLUG_VMAG3];
+			color = UstawKolor(fDlugoscWektoraMagn, 3);
+			pBrush->SetColor(color);
+			pRT->DrawLine(ptStart3, ptStop3, pBrush, 2.0);
+			ptStart3 = ptStop3;
 		}
 	}
     return TRUE;
@@ -234,32 +318,71 @@ LRESULT CSfera3DView::OnDraw2d(WPARAM wParam, LPARAM lParam)
 // Nominalna wartoœæ jest rysowana kolorem zielonym, mniejsza niebieskim a wiêksza czerwonym
 // Parametry: 
 //  fD³ugoœæWektora - d³ugoœæ wektora magnetycznego w mikroteslach
+//  cIndeksMag - indeks magnetometru, w celu doboru innej kolorystyki
 // zwraca: kolor
 ///////////////////////////////////////////////////////////////////////////////////////////////////
-D2D1_COLOR_F CSfera3DView:: UstawKolor(float fD³ugoœæWektora)
+D2D1_COLOR_F CSfera3DView:: UstawKolor(float fD³ugoœæWektora, uint8_t cIndeksMag)
 {
 	float r, g, b;
-	float fDlugoœæWzgledna = (fD³ugoœæWektora  - 0.9f * NOMINALNE_MAGN)/ (1.1f * NOMINALNE_MAGN - 0.9f * NOMINALNE_MAGN);
-	if (fDlugoœæWzgledna > 1.0f)
-		fDlugoœæWzgledna = 1.0f;
-	if (fDlugoœæWzgledna < 0.0f)
-		fDlugoœæWzgledna = 0.0f;
+	float fDlugoœæWzgledna;
 
-	if (fDlugoœæWzgledna < 0.5f)
+	if (fD³ugoœæWektora > 0.0)
 	{
-		float k = fDlugoœæWzgledna * 2.0f;
-
-		r = 0.0f;
-		g = k;
-		b = 1.0f - k;
+		fDlugoœæWzgledna = (fD³ugoœæWektora - (0.9f * NOMINALNE_MAGN)) / ((1.1f * NOMINALNE_MAGN) - (0.9f * NOMINALNE_MAGN));	//zmiana wartoœci 0..1 sygnalizuje oschy³kê od normy o +-10%
+		if (fDlugoœæWzgledna > 1.0f)
+			fDlugoœæWzgledna = 1.0f;
+		if (fDlugoœæWzgledna < 0.0f)
+			fDlugoœæWzgledna = 0.0f;
 	}
 	else
-	{
-		float k = (fDlugoœæWzgledna - 0.5f) * 2.0f;
+		return D2D1::ColorF(0.5f , 0.5f , 0.5f);	//gdy nie ma d³ugoœci wektora magnetycznego to rysuj kolor szary
 
-		r = k;
-		g = 1.0f - k;
-		b = 0.0f;
+	switch (cIndeksMag)
+	{
+	case 1: //magnetometr 1 - podstawowy zielony
+		if (fDlugoœæWzgledna < 0.5f)
+		{			
+			r = 0.0f;
+			g = 0.5f + fDlugoœæWzgledna;	//kolor podstawowy narastajacy od 0,5 do 1
+			b = 0.5f - fDlugoœæWzgledna;	//kolor pomocniczy malej¹cy od 0,5 do 0
+		}
+		else
+		{			
+			r = fDlugoœæWzgledna - 0.5f;	//kolor pomocniczy narastajacy od 0 do 0,5
+			g = 1.5f - fDlugoœæWzgledna;	//kolor podstawowy malej¹cy 1 do 0,5
+			b = 0.0f;
+		}
+		break;
+
+	case 2:	//magnetometr 2 - podstawowy niebieski
+		if (fDlugoœæWzgledna < 0.5f)
+		{
+			r = 0.0f;
+			b = 0.5f + fDlugoœæWzgledna;	//kolor podstawowy narastajacy od 0,5 do 1
+			g = 0.5f - fDlugoœæWzgledna;	//kolor pomocniczy malej¹cy od 0,5 do 0
+		}
+		else
+		{
+			r = fDlugoœæWzgledna - 0.5f;	//kolor pomocniczy narastajacy od 0 do 0,5
+			b = 1.5f - fDlugoœæWzgledna;	//kolor podstawowy malej¹cy 1 do 0,5
+			g = 0.0f;
+		}
+		break;
+
+	case 3:	//magnetometr 3 - podstawowy czerwony
+		if (fDlugoœæWzgledna < 0.5f)
+		{
+			b = 0.0f;
+			r = 0.5f + fDlugoœæWzgledna;	//kolor podstawowy narastajacy od 0,5 do 1
+			g = 0.5f - fDlugoœæWzgledna;	//kolor pomocniczy malej¹cy od 0,5 do 0
+		}
+		else
+		{
+			b = fDlugoœæWzgledna - 0.5f;	//kolor pomocniczy narastajacy od 0 do 0,5
+			r = 1.5f - fDlugoœæWzgledna;	//kolor podstawowy malej¹cy 1 do 0,5
+			g = 0.0f;
+		}
+		break;
 	}
 	return D2D1::ColorF(r, g, b);
 }

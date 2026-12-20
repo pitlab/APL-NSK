@@ -46,7 +46,7 @@ protected:
     static uint8_t WatekInvalidujStanSfery(LPVOID pParam);
     uint8_t WlasciwyWatekInvalidujStanSfery();
     void Obrot_wektora(float *wekt_we, float *wekt_wy, float *kat_obr);
-    D2D1_COLOR_F UstawKolor(float fD³ugoœæWektora);
+    D2D1_COLOR_F UstawKolor(float fD³ugoœæWektora, uint8_t cIndeksMag);
     BOOL m_bRysujMag1;
     BOOL m_bRysujMag2;
     BOOL m_bRysujMag3;

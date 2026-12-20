@@ -460,7 +460,9 @@ void CProtokol::AnalizujOdebraneDane(uint8_t* chDaneWe, uint32_t iOdczytano)
 					int dupa_blada = 1;	//pu³apka na ramkê bez danych
 				}
 				chZnakCzasuPoprzedniejRamki = m_chZnakCzasu;				
-				//TRACE("SetEvent: Telemetria\n");	
+				//czyœæ dane wyjsciowe, aby dane z bie¿¹cej ramki nie by³y ponowniw analizowane w nastêpnej
+				for (int n=0; n< ROZMIAR_RAMKI_UART; n++)
+					m_chDaneWy[n] = 0;
 			}
 			else
 			//obs³uga nietypowej ramki nios¹cej wyniki FFT

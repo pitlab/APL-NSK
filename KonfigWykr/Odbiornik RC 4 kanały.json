@@ -1,0 +1,58 @@
+{
+    "Konfiguracja grupy": [
+        {
+            "Konfiguracja wykresu": [
+                {
+                    "Kolor": {
+                        "a": 1.0,
+                        "b": 0.0,
+                        "g": 0.0,
+                        "r": 1.0
+                    },
+                    "Max": 0.0,
+                    "Min": 0.0,
+                    "Nazwa": "Odb RC kan.1 [us]",
+                    "Zmienna": 51
+                },
+                {
+                    "Kolor": {
+                        "a": 1.0,
+                        "b": 0.0,
+                        "g": 1.0,
+                        "r": 0.0
+                    },
+                    "Max": 0.0,
+                    "Min": 0.0,
+                    "Nazwa": "Odb RC kan.2 [us]",
+                    "Zmienna": 52
+                },
+                {
+                    "Kolor": {
+                        "a": 1.0,
+                        "b": 1.0,
+                        "g": 0.0,
+                        "r": 0.0
+                    },
+                    "Max": 0.0,
+                    "Min": 0.0,
+                    "Nazwa": "Odb RC kan.3 [us]",
+                    "Zmienna": 53
+                },
+                {
+                    "Kolor": {
+                        "a": 1.0,
+                        "b": 1.0,
+                        "g": 1.0,
+                        "r": 0.0
+                    },
+                    "Max": 0.0,
+                    "Min": 0.0,
+                    "Nazwa": "Odb RC kan.4 [us]",
+                    "Zmienna": 54
+                }
+            ],
+            "Nazwa grupy": "Grupay 1",
+            "Typ wykresu": 1
+        }
+    ]
+}

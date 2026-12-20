@@ -63,20 +63,22 @@ LRESULT CMapaWysokosciowaView::OnDraw2d(WPARAM wParam, LPARAM lParam)
 	pRenderTarget->FillRectangle(rOkno, m_pLinearGradientBrush);
 	
 	//rysuj siatkê w której bêd¹ umieszczane kafelki mapy
-	int nLiniiPionowo = m_nSzerokoscOkna / round(m_fZoom * pDoc->m_stNMT.nKolumn);
+	int //nLiniiPionowo = m_nSzerokoscOkna / roundf(m_fZoom * pDoc->m_stNMT.nKolumn);
+	    nLiniiPionowo = (int)roundf(m_nSzerokoscOkna / (m_fZoom * pDoc->m_stNMT.nKolumn));
 	for (int n = 0; n < nLiniiPionowo; n++)
 	{
-		pktfPoczatek.x = pktfKoniec.x = m_nHscroll + (n + 1) * round(m_fZoom * pDoc->m_stNMT.nKolumn);
-		pktfPoczatek.y = 0;
-		pktfKoniec.y = m_nWysokoscOkna;
+		pktfPoczatek.x = pktfKoniec.x = m_nHscroll + n * roundf(m_fZoom * pDoc->m_stNMT.nKolumn);
+		pktfPoczatek.y = 0.0f;
+		pktfKoniec.y = (float)m_nWysokoscOkna;
 		pRenderTarget->DrawLine(pktfPoczatek, pktfKoniec, m_pBrushSiatki, 0.5f);
 	}
-	int nLiniiPoziomo = m_nWysokoscOkna / round(m_fZoom * pDoc->m_stNMT.nWierszy);
+	int //nLiniiPoziomo = m_nWysokoscOkna / roundf(m_fZoom * pDoc->m_stNMT.nWierszy);
+	nLiniiPoziomo = (int)roundf(m_nWysokoscOkna / (m_fZoom * pDoc->m_stNMT.nWierszy));
 	for (int n = 0; n < nLiniiPionowo; n++)
 	{
-		pktfPoczatek.y = pktfKoniec.y = m_nVscroll + (n + 1) * round(m_fZoom * pDoc->m_stNMT.nWierszy);
-		pktfPoczatek.x = 0;
-		pktfKoniec.x = m_nSzerokoscOkna;
+		pktfPoczatek.y = pktfKoniec.y = m_nVscroll + n * roundf(m_fZoom * pDoc->m_stNMT.nWierszy);
+		pktfPoczatek.x = 0.0f;
+		pktfKoniec.x = (float)m_nSzerokoscOkna;
 		pRenderTarget->DrawLine(pktfPoczatek, pktfKoniec, m_pBrushSiatki, 0.5f);
 	}
 	
@@ -145,7 +147,7 @@ void CMapaWysokosciowaView::RysujMapeNumeryczn¹RGB512(CMapaWysokosciowaDoc::stNu
 			bgraBuffer[Indeks + 1] = (uint8_t)sKolorG;	//G
 			bgraBuffer[Indeks + 2] = (uint8_t)sKolorR;	//R
 		}
-		else
+		else     //No Data
 		{
 			bgraBuffer[Indeks + 0] = 250;	//B
 			bgraBuffer[Indeks + 1] = 0;		//G
