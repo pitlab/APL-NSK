@@ -35,7 +35,11 @@ public:
 	std::vector <CAnalizatorLogu::stZmiennaLogu_t> m_vLog;		//zmienna przechowująca odczytany log
 	CString m_strNazwyZmiennychTele[LICZBA_ZMIENNYCH_TELEMETRYCZNYCH];
 	BOOL m_bOdczytanoLog;
+	//virtual BOOL OnZapiszDokument(LPCTSTR lpszPathName);
+	virtual BOOL OnSaveDocument(LPCTSTR lpszPathName);
 
+	//virtual BOOL OnCzytajDokument(LPCTSTR lpszPathName);
+	virtual BOOL OnOpenDocument(LPCTSTR lpszPathName);
 
 #ifdef SHARED_HANDLERS
 	virtual void InitializeSearchContent();
@@ -51,6 +55,7 @@ public:
 #endif
 
 protected:
+	static void WriteANSI(CFile& file, const CString& str);
 	
 // Wygenerowano funkcje mapy komunikatów
 protected:

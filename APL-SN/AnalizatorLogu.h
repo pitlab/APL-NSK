@@ -22,7 +22,7 @@ public:
 
 	
 	uint8_t Analizuj(uint8_t * chBufor, UINT nRozmiar, std::vector<stZmiennaLogu_t> &vLogu);
-	void ZamienPrzecinekNaKropke(char* cZmienna);
+	void ZamienPrzecinekNaKropke(char* cZmienna, uint16_t sRozmiar);
 
 private:
 	BOOL m_bAnalizaNaglowka;

@@ -430,23 +430,26 @@ void CAPLSNDoc::Serialize(CArchive& ar)
 	CString string, strNazwaPliku;
 	CFileException ex;
 	UINT nOdczytano;
-	int nIndeks;
+	int nIndeksKropki;
 	int nIndeksDronaWRoju = 0;	//zakładam że komunikuję się z jedynym pierwszym dronem w roju
 	for (int n = 0; n < 512; n++)
 		szBuf[n] = n;
 
-	if (ar.IsStoring())
+	//ta metoda zapisuje log w firmacie wchar, zawierajacy 2 bajty na znak. To powoduje powstawanie dużych plików, więc stosuję metodę poniżej tej funkcji zapisujacą dane w formacie ansii
+	if (ar.IsStoring())		
 	{
 		//Legenda: nazwy zmiennych
-		string.Format(_T("Czas Odbioru\t "));
+		string.Format(_T("Czas Odbioru;"));
+		ar.WriteString(string);		
+
+		string.Format(_T("Sek/256 Wysyłki;"));
 		ar.WriteString(string);
-		string.Format(_T("Sek/256 Wysyłki\t "));
-		ar.WriteString(string);
+
 		for (size_t z = 0; z < LICZBA_ZMIENNYCH_TELEMETRYCZNYCH; z++)	//indeksowanie po zmiennych			
 		{
 			if (getKomunikacja().m_cRoj.vWron[nIndeksDronaWRoju].m_sOkresTelemetrii[z] != TEMETETRIA_WYLACZONA)
 			{
-				string.Format(_T("%s,\t "), m_strNazwyZmiennychTele[z]);
+				string.Format(_T("%s;"), m_strNazwyZmiennychTele[z]);
 				ar.WriteString(string);
 			}
 		}
@@ -455,9 +458,9 @@ void CAPLSNDoc::Serialize(CArchive& ar)
 		for (size_t r = 0; r < getProtokol().m_vDaneTelemetryczne.size(); r++)	//indeksowanie po liczbie odebranych ramek
 		{
 			//znacznik czasu odbioru ramki
-			string.Format(_T("\n\r%2d:%2d:%2d\t"), getProtokol().m_vDaneTelemetryczne[r].tCzas.GetHour(), getProtokol().m_vDaneTelemetryczne[r].tCzas.GetMinute(), getProtokol().m_vDaneTelemetryczne[r].tCzas.GetSecond());
+			string.Format(_T("\n\r%2d:%2d:%2d;"), getProtokol().m_vDaneTelemetryczne[r].tCzas.GetHour(), getProtokol().m_vDaneTelemetryczne[r].tCzas.GetMinute(), getProtokol().m_vDaneTelemetryczne[r].tCzas.GetSecond());
 			ar.WriteString(string);
-			string.Format(_T("%d\t"), getProtokol().m_vDaneTelemetryczne[r].cSubSekunda);	//ułamkowa część sekundy lokalnego czasu APL
+			string.Format(_T("%d;"), getProtokol().m_vDaneTelemetryczne[r].cSubSekunda);	//ułamkowa część sekundy lokalnego czasu APL
 			ar.WriteString(string);
 
 			for (size_t z = 0; z < LICZBA_ZMIENNYCH_TELEMETRYCZNYCH; z++)	//indeksowanie po zmiennych
@@ -465,10 +468,10 @@ void CAPLSNDoc::Serialize(CArchive& ar)
 				//zapisuj tylko te dane, które są wysyłane w telemetrii
 				if (getKomunikacja().m_cRoj.vWron[nIndeksDronaWRoju].m_sOkresTelemetrii[z] != TEMETETRIA_WYLACZONA)
 				{
-					string.Format(_T("%.4f\t"), getProtokol().m_vDaneTelemetryczne[r].fDane[z]);
-					nIndeks = string.Find(_T('.'));
-					if (nIndeks)
-						string.SetAt(nIndeks, _T(','));
+					string.Format(_T("%.4f;"), getProtokol().m_vDaneTelemetryczne[r].fDane[z]);
+					nIndeksKropki = string.Find(_T('.'));
+					if (nIndeksKropki)
+						string.SetAt(nIndeksKropki, _T(','));
 					ar.WriteString(string);
 				}
 			}
@@ -514,6 +517,151 @@ void CAPLSNDoc::Serialize(CArchive& ar)
 		}
 	}
 }
+
+
+void CAPLSNDoc::WriteANSI(CFile& file, const CString& str)
+{
+	CW2A ansi(str, CP_ACP);
+
+	file.Write((LPCSTR)ansi, (UINT)strlen((LPCSTR)ansi));
+}
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+// Reakcja na zapis dokumentu. Zapisuje dane telemetryczne w pliku w takim samym formacie jak log na karcie
+// Parametry: lpszPathName - nazwa pliku
+// zwraca: powodzenie zapisu
+///////////////////////////////////////////////////////////////////////////////////////////////////
+BOOL CAPLSNDoc::OnSaveDocument(LPCTSTR lpszPathName)
+{
+	CFile file;
+	int nIndeksKropki;
+	int nIndeksDronaWRoju = 0;	//zakładam że komunikuję się z jedynym pierwszym dronem w roju
+
+	if (!file.Open(lpszPathName, CFile::modeCreate | CFile::modeWrite | CFile::typeBinary))
+		return FALSE;
+
+	CString string;
+
+	//Legenda: nazwy zmiennych
+	WriteANSI(file, _T("Czas Odbioru;"));
+	WriteANSI(file, _T("Sek/256 Wysyłki;"));
+
+	for (size_t z = 0; z < LICZBA_ZMIENNYCH_TELEMETRYCZNYCH; z++)	//indeksowanie po zmiennych			
+	{
+		if (getKomunikacja().m_cRoj.vWron[nIndeksDronaWRoju].m_sOkresTelemetrii[z] != TEMETETRIA_WYLACZONA)
+		{
+			string.Format(_T("%s;"), m_strNazwyZmiennychTele[z]);
+			WriteANSI(file, string);
+		}
+	}
+
+	getProtokol().m_vDaneTelemetryczne;
+	for (size_t r = 0; r < getProtokol().m_vDaneTelemetryczne.size(); r++)	//indeksowanie po liczbie odebranych ramek
+	{
+		//znacznik czasu odbioru ramki
+		string.Format(_T("\n\r%2d:%2d:%2d;"), getProtokol().m_vDaneTelemetryczne[r].tCzas.GetHour(), getProtokol().m_vDaneTelemetryczne[r].tCzas.GetMinute(), getProtokol().m_vDaneTelemetryczne[r].tCzas.GetSecond());
+		WriteANSI(file, string);
+		string.Format(_T("%d;"), getProtokol().m_vDaneTelemetryczne[r].cSubSekunda);	//ułamkowa część sekundy lokalnego czasu APL
+		WriteANSI(file, string);
+
+		for (size_t z = 0; z < LICZBA_ZMIENNYCH_TELEMETRYCZNYCH; z++)	//indeksowanie po zmiennych
+		{
+			//zapisuj tylko te dane, które są wysyłane w telemetrii
+			if (getKomunikacja().m_cRoj.vWron[nIndeksDronaWRoju].m_sOkresTelemetrii[z] != TEMETETRIA_WYLACZONA)
+			{
+				string.Format(_T("%.4f;"), getProtokol().m_vDaneTelemetryczne[r].fDane[z]);
+				nIndeksKropki = string.Find(_T('.'));
+				if (nIndeksKropki)
+					string.SetAt(nIndeksKropki, _T(','));
+				WriteANSI(file, string);
+			}
+		}
+
+	}
+
+	file.Close();
+	return TRUE;
+}
+
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+// Reakcja na odczytwczeęniej zapisanego dokumentu. Zapisuje dane telemetryczne w pliku w takim samym formacie jak log na karcie
+// Parametry: lpszPathName - nazwa pliku
+// zwraca: powodzenie zapisu
+///////////////////////////////////////////////////////////////////////////////////////////////////
+BOOL CAPLSNDoc::OnOpenDocument(LPCTSTR lpszPathName)
+{
+	CFile file;
+	uint8_t chRead[ROZMIAR_BUFORA_ODCZYTU_LOGU];
+	CString string, strNazwaPliku;
+	CFileException ex;
+	UINT nOdczytano;
+	int nIndeksKropki;
+
+	if (!file.Open(lpszPathName, CFile::modeRead | CFile::typeBinary)) 
+		return FALSE;
+
+	//trzeba znaleźć metodę rozróżniajacą plik logu od pliku mapy i wywołać odpowiednią funkcję
+	strNazwaPliku = file.GetFileName();
+	if (strNazwaPliku.Find(_T("asc"), 0) > 0)		//obsługa pliku mapy
+	{		
+		m_cMapaWysokosciowa.m_bAnalizaNaglowka = TRUE;
+		m_cMapaWysokosciowa.m_bPierwszeWażneDane = TRUE;
+		m_cMapaWysokosciowa.m_cIndeksZmiennej = 0;
+		do
+		{
+			nOdczytano = file.Read(chRead, ROZMIAR_BUFORA_ODCZYTU_LOGU);
+			m_cMapaWysokosciowa.Analizuj(chRead, nOdczytano, &m_stNMT);
+		} while (nOdczytano);
+		file.Close();
+		m_bOdczytanaMapaNMT = TRUE;
+	}
+
+	if (strNazwaPliku.Find(_T("log"), 0) > 0)		//obsługa pliku logu
+	{
+		do 
+		{
+			nOdczytano = file.Read(chRead, ROZMIAR_BUFORA_ODCZYTU_LOGU);
+			m_cAnalizatorLogu.Analizuj(chRead, nOdczytano, m_vLog);
+		} while (nOdczytano);
+		file.Close();
+		m_bOdczytanoLog = TRUE;
+	}
+	UpdateAllViews(NULL);
+
+	/*ULONGLONG size = file.GetLength();
+
+	if (size > INT_MAX)
+		return FALSE;
+
+	std::vector<char> buffer((size_t)size);
+
+	if (size > 0)
+		file.Read(buffer.data(), (UINT)size);
+
+	file.Close();
+
+	int nChars = MultiByteToWideChar(CP_ACP, 0,	buffer.data(), (int)size, NULL, 0);
+
+	if (size > 0 && nChars == 0)
+		return FALSE;
+
+	CString str;
+
+	LPWSTR p = str.GetBuffer(nChars);
+
+	if (nChars > 0)
+		MultiByteToWideChar(CP_ACP, 0, buffer.data(), (int)size, p, nChars);
+
+	str.ReleaseBuffer(nChars);*/
+
+	SetModifiedFlag(FALSE);
+	return TRUE;
+}
+
+
 
 #ifdef SHARED_HANDLERS
 
