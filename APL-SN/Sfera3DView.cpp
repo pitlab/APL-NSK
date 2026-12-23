@@ -152,10 +152,10 @@ LRESULT CSfera3DView::OnDraw2d(WPARAM wParam, LPARAM lParam)
 	pRT->CreateSolidColorBrush(color, &pBrush);
 	for (int n = 0; n < 50; n++)
 	{
-		color = UstawKolor(NOMINALNE_MAGN * (0.9f + n * 0.004), 1);
+		color = UstawKolor(NOMINALNE_MAGN * (0.9f + n * 0.004f), 1);
 		pBrush->SetColor(color);
 		ptStop.x += 2;
-		pRT->DrawLine(ptStart, ptStop, pBrush, 2.0);
+		pRT->DrawLine(ptStart, ptStop, pBrush, 2.0f);
 		ptStart = ptStop;
 	}
 
@@ -165,10 +165,10 @@ LRESULT CSfera3DView::OnDraw2d(WPARAM wParam, LPARAM lParam)
 	ptStart.y = ptStop.y = 108;
 	for (int n = 0; n < 50; n++)
 	{
-		color = UstawKolor(NOMINALNE_MAGN * (0.9f + n * 0.004), 2);
+		color = UstawKolor(NOMINALNE_MAGN * (0.9f + n * 0.004f), 2);
 		pBrush->SetColor(color);
 		ptStop.x += 2;
-		pRT->DrawLine(ptStart, ptStop, pBrush, 2.0);
+		pRT->DrawLine(ptStart, ptStop, pBrush, 2.0f);
 		ptStart = ptStop;
 	}
 
@@ -178,10 +178,10 @@ LRESULT CSfera3DView::OnDraw2d(WPARAM wParam, LPARAM lParam)
 	ptStart.y = ptStop.y = 128;
 	for (int n = 0; n < 50; n++)
 	{
-		color = UstawKolor(NOMINALNE_MAGN * (0.9f + n * 0.004), 3);
+		color = UstawKolor(NOMINALNE_MAGN * (0.9f + n * 0.004f), 3);
 		pBrush->SetColor(color);
 		ptStop.x += 2;
-		pRT->DrawLine(ptStart, ptStop, pBrush, 2.0);
+		pRT->DrawLine(ptStart, ptStop, pBrush, 2.0f);
 		ptStart = ptStop;
 	}
 
@@ -253,9 +253,9 @@ LRESULT CSfera3DView::OnDraw2d(WPARAM wParam, LPARAM lParam)
 		//pocz¹tek wykresu jest indeksem zerowym wektora
 		for (uint8_t i = 0; i < 3; i++)
 		{
-			fWektMag_We1[i] = getProtokol().m_vDaneTelemetryczne[0].dane[TID_MAGNE1X + i];
-			fWektMag_We2[i] = getProtokol().m_vDaneTelemetryczne[0].dane[TID_MAGNE2X + i];
-			fWektMag_We3[i] = getProtokol().m_vDaneTelemetryczne[0].dane[TID_MAGNE3X + i];
+			fWektMag_We1[i] = getProtokol().m_vDaneTelemetryczne[0].fDane[TID_MAGNE1X + i];
+			fWektMag_We2[i] = getProtokol().m_vDaneTelemetryczne[0].fDane[TID_MAGNE2X + i];
+			fWektMag_We3[i] = getProtokol().m_vDaneTelemetryczne[0].fDane[TID_MAGNE3X + i];
 		}
 
 		Obrot_wektora(fWektMag_We1, fWektMag_Wy1, fK¹tObrotu);
@@ -272,9 +272,9 @@ LRESULT CSfera3DView::OnDraw2d(WPARAM wParam, LPARAM lParam)
 		{
 			for (uint8_t i = 0; i < 3; i++)
 			{
-				fWektMag_We1[i] = getProtokol().m_vDaneTelemetryczne[n].dane[TID_MAGNE1X + i];	//zg³asza wyj¹tek: naruszenie zasad dostêpu - po dodaniu mutexa chyba ju¿ nie
-				fWektMag_We2[i] = getProtokol().m_vDaneTelemetryczne[n].dane[TID_MAGNE2X + i];
-				fWektMag_We3[i] = getProtokol().m_vDaneTelemetryczne[n].dane[TID_MAGNE3X + i];
+				fWektMag_We1[i] = getProtokol().m_vDaneTelemetryczne[n].fDane[TID_MAGNE1X + i];	//zg³asza wyj¹tek: naruszenie zasad dostêpu - po dodaniu mutexa chyba ju¿ nie
+				fWektMag_We2[i] = getProtokol().m_vDaneTelemetryczne[n].fDane[TID_MAGNE2X + i];
+				fWektMag_We3[i] = getProtokol().m_vDaneTelemetryczne[n].fDane[TID_MAGNE3X + i];
 			}
 			Obrot_wektora(fWektMag_We1, fWektMag_Wy1, fK¹tObrotu);
 			ptStop1.x = (float)(rOkno.right / 2) + (fSkala * fWektMag_Wy1[0]);
@@ -287,21 +287,21 @@ LRESULT CSfera3DView::OnDraw2d(WPARAM wParam, LPARAM lParam)
 			ptStop3.y = (float)(rOkno.bottom / 2) - (fSkala * fWektMag_Wy3[1]);
 			
 			//mag1
-			fDlugoscWektoraMagn = getProtokol().m_vDaneTelemetryczne[n].dane[TID_DLUG_VMAG1];
+			fDlugoscWektoraMagn = getProtokol().m_vDaneTelemetryczne[n].fDane[TID_DLUG_VMAG1];
 			color = UstawKolor(fDlugoscWektoraMagn, 1);
 			pBrush->SetColor(color);
 			pRT->DrawLine(ptStart1, ptStop1, pBrush, 2.0);
 			ptStart1 = ptStop1;
 
 			//mag2
-			fDlugoscWektoraMagn = getProtokol().m_vDaneTelemetryczne[n].dane[TID_DLUG_VMAG2];
+			fDlugoscWektoraMagn = getProtokol().m_vDaneTelemetryczne[n].fDane[TID_DLUG_VMAG2];
 			color = UstawKolor(fDlugoscWektoraMagn, 2);
 			pBrush->SetColor(color);
 			pRT->DrawLine(ptStart2, ptStop2, pBrush, 2.0);
 			ptStart2 = ptStop2;
 
 			//mag3
-			fDlugoscWektoraMagn = getProtokol().m_vDaneTelemetryczne[n].dane[TID_DLUG_VMAG3];
+			fDlugoscWektoraMagn = getProtokol().m_vDaneTelemetryczne[n].fDane[TID_DLUG_VMAG3];
 			color = UstawKolor(fDlugoscWektoraMagn, 3);
 			pBrush->SetColor(color);
 			pRT->DrawLine(ptStart3, ptStop3, pBrush, 2.0);
@@ -323,7 +323,9 @@ LRESULT CSfera3DView::OnDraw2d(WPARAM wParam, LPARAM lParam)
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 D2D1_COLOR_F CSfera3DView:: UstawKolor(float fD³ugoœæWektora, uint8_t cIndeksMag)
 {
-	float r, g, b;
+	float r = 0.0f;
+	float g = 0.0f;
+	float b = 0.0f;
 	float fDlugoœæWzgledna;
 
 	if (fD³ugoœæWektora > 0.0)
@@ -357,15 +359,15 @@ D2D1_COLOR_F CSfera3DView:: UstawKolor(float fD³ugoœæWektora, uint8_t cIndeksMag
 	case 2:	//magnetometr 2 - podstawowy niebieski
 		if (fDlugoœæWzgledna < 0.5f)
 		{
-			r = 0.0f;
+			g = 0.0f;
 			b = 0.5f + fDlugoœæWzgledna;	//kolor podstawowy narastajacy od 0,5 do 1
-			g = 0.5f - fDlugoœæWzgledna;	//kolor pomocniczy malej¹cy od 0,5 do 0
+			r = 0.5f - fDlugoœæWzgledna;	//kolor pomocniczy malej¹cy od 0,5 do 0
 		}
 		else
 		{
-			r = fDlugoœæWzgledna - 0.5f;	//kolor pomocniczy narastajacy od 0 do 0,5
+			g = fDlugoœæWzgledna - 0.5f;	//kolor pomocniczy narastajacy od 0 do 0,5
 			b = 1.5f - fDlugoœæWzgledna;	//kolor podstawowy malej¹cy 1 do 0,5
-			g = 0.0f;
+			r = 0.0f;
 		}
 		break;
 

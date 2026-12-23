@@ -1,0 +1,94 @@
+{
+    "Konfiguracja grupy": [
+        {
+            "Konfiguracja wykresu": [
+                {
+                    "Kolor": {
+                        "a": 1.0,
+                        "b": 0.0,
+                        "g": 0.0,
+                        "r": 1.0
+                    },
+                    "Max": 0.0,
+                    "Min": 0.0,
+                    "Nazwa": "Magnetometr 1 X [uT]",
+                    "Zmienna": 12
+                },
+                {
+                    "Kolor": {
+                        "a": 1.0,
+                        "b": 0.501960813999176,
+                        "g": 0.0,
+                        "r": 0.501960813999176
+                    },
+                    "Max": 0.0,
+                    "Min": 0.0,
+                    "Nazwa": "Magnetometr 2 X [uT]",
+                    "Zmienna": 15
+                }
+            ],
+            "Nazwa grupy": "Grupay 1",
+            "Typ wykresu": 1
+        },
+        {
+            "Konfiguracja wykresu": [
+                {
+                    "Kolor": {
+                        "a": 1.0,
+                        "b": 0.501960813999176,
+                        "g": 0.501960813999176,
+                        "r": 0.0
+                    },
+                    "Max": 0.0,
+                    "Min": 0.0,
+                    "Nazwa": "Magnetometr 2 Y [uT]",
+                    "Zmienna": 16
+                },
+                {
+                    "Kolor": {
+                        "a": 1.0,
+                        "b": 0.0,
+                        "g": 1.0,
+                        "r": 0.0
+                    },
+                    "Max": 0.0,
+                    "Min": 0.0,
+                    "Nazwa": "Magnetometr 1 Y [uT]",
+                    "Zmienna": 13
+                }
+            ],
+            "Nazwa grupy": "Grupay 2",
+            "Typ wykresu": 1
+        },
+        {
+            "Konfiguracja wykresu": [
+                {
+                    "Kolor": {
+                        "a": 1.0,
+                        "b": 1.0,
+                        "g": 0.0,
+                        "r": 0.0
+                    },
+                    "Max": 0.0,
+                    "Min": 0.0,
+                    "Nazwa": "Magnetometr 1 Z [uT]",
+                    "Zmienna": 14
+                },
+                {
+                    "Kolor": {
+                        "a": 1.0,
+                        "b": 0.501960813999176,
+                        "g": 0.0,
+                        "r": 0.0
+                    },
+                    "Max": 0.0,
+                    "Min": 0.0,
+                    "Nazwa": "Magnetometr 2 Z [uT]",
+                    "Zmienna": 17
+                }
+            ],
+            "Nazwa grupy": "Grupay 3",
+            "Typ wykresu": 1
+        }
+    ]
+}

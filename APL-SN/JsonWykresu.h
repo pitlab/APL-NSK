@@ -16,8 +16,8 @@ public:
 		int nIndeksZmiennej = 0;
 		D2D1::ColorF fKolor = 0;
 		CString strNazwaWykresu;
-		float fMin;
-		float fMax;
+		float fMin = 0;
+		float fMax = 0;
 	} stKonfWykr_t;
 
 	typedef struct 		//konfiguracja grupy wykresów

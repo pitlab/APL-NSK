@@ -199,6 +199,7 @@
     <ClInclude Include="APL-SN.h" />
     <ClInclude Include="APL-SNDoc.h" />
     <ClInclude Include="APL-SNView.h" />
+    <ClInclude Include="KonfigTelemetrii.h" />
     <ClInclude Include="Sfera3DDoc.h" />
     <ClInclude Include="Sfera3DView.h" />
     <ClInclude Include="CDaneFlash.h" />
@@ -250,10 +251,10 @@
     <ClCompile Include="APL-SN.cpp" />
     <ClCompile Include="APL-SNDoc.cpp" />
     <ClCompile Include="APL-SNView.cpp" />
+    <ClCompile Include="KonfigTelemetrii.cpp" />
     <ClCompile Include="Sfera3DDoc.cpp" />
     <ClCompile Include="Sfera3DView.cpp" />
     <ClCompile Include="CDaneFlash.cpp" />
-    <ClCompile Include="CKonfigTelemetrii.cpp" />
     <ClCompile Include="CRegistry.cpp" />
     <ClCompile Include="DefinicjeWrona.cpp" />
     <ClCompile Include="JsonWykresu.cpp" />

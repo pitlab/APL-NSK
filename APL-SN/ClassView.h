@@ -3,7 +3,7 @@
 
 #include "ViewTree.h"
 #include "komunikacja/polecenia_komunikacyjne.h"
-
+#include "APL-SNDoc.h"
 
 class CDrzewoTelemetrii : public CViewTree
 {
@@ -47,6 +47,8 @@ public:
 	void AdjustLayout();
 	void OnChangeVisualStyle();
 	int m_nIndeksWrona;	//indeks w roju zaznaczonego wrona 
+	CAPLSNDoc* m_pDoc;
+	void GetActiveDocument();
 	
 protected:
 	CClassToolBar m_wndToolBar;

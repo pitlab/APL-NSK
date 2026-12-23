@@ -7,7 +7,9 @@
 #include "APL-SN.h"
 #include "MainFrm.h"
 #include "UstawieniaKameryDlg.h"
-#include "CKonfigTelemetrii.h"
+#include "KonfigTelemetrii.h"
+#include "APL-SNDoc.h"
+#include "APL-SNView.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -130,6 +132,7 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 		return -1;
 	}
 
+	//m_wndClassView.m_pDoc = 
 	m_wndClassView.EnableDocking(CBRS_ALIGN_ANY);
 	DockPane(&m_wndClassView);
 	CDockablePane* pTabbedBar = nullptr;
@@ -199,11 +202,13 @@ BOOL CMainFrame::PreCreateWindow(CREATESTRUCT& cs)
 BOOL CMainFrame::CreateDockingWindows()
 {
 	BOOL bNameValid;
-
+	
 	// Utwórz widok klasy - tutaj siedzi konfiguracja telemetrii
 	CString strClassView;
 	bNameValid = strClassView.LoadString(IDS_CLASS_VIEW);
 	ASSERT(bNameValid);
+
+	//
 	if (!m_wndClassView.Create(strClassView, this, CRect(0, 0, 200, 200), TRUE, ID_VIEW_CLASSVIEW, WS_CHILD | WS_VISIBLE | WS_CLIPSIBLINGS | WS_CLIPCHILDREN | CBRS_LEFT | CBRS_FLOAT_MULTI))
 	{
 		TRACE0("Nie można utworzyć okna widoku klasy\n");

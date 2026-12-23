@@ -5,19 +5,19 @@
 #pragma once
 #include "CDaneFlash.h"
 #include "Rejestr.h"
-#include "CkonfigTelemetrii.h"
+#include "KonfigTelemetrii.h"
 #include "KonfiguracjaWyresow.h"
 #include "KonfigRejestratora.h"
 #include <vector>
 #include <memory>
 #include "MapaWysokosciowa.h"
 
-#define MIEJSCE_Y_MIEDZY_WYKRESAMI	12
+#define MIEJSCE_Y_MIEDZY_WYKRESAMI		12
 #define MIEJSCE_X_NA_LEGENDE			40
 #define ODLEGLOSC_MIEDZY_PODZIALKAMI_OSI 30
-#define MIN_POZPIETOSC_WYKRESU		0.0001f
-#define MIEJSCE_MIEDZY_WODOSPADAMI	15
-#define WODOSPAD_SKALA_KOLORU	30.0f
+#define MIN_POZPIETOSC_WYKRESU			0.0001f
+#define MIEJSCE_MIEDZY_WODOSPADAMI		15
+#define WODOSPAD_SKALA_KOLORU			30.0f
 
 
 
@@ -162,7 +162,7 @@ public:
 	afx_msg void OnUpdateKonfigRejestratora(CCmdUI* pCmdUI);
 };
 
-#ifndef _DEBUG  // debuguj wersję w elemencie APL-SNView.cpp
+#ifndef _DEBUG  // debuguj w elemencie APL-SNView.cpp
 inline CAPLSNDoc* CAPLSNView::GetDocument() const
    { return reinterpret_cast<CAPLSNDoc*>(m_pDocument); }
 #endif

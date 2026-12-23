@@ -564,26 +564,26 @@ uint8_t WyjsciaRC::WstawDaneKanalow()
 	//aktualizuj wartości liczbowe kanałów
 	for (int n = 0; n < KANALY_WYJSC_RC; n++)
 	{
-		nWartoscRC = (int)getProtokol().m_vDaneTelemetryczne[nIndeksTele].dane[TID_SERWO1 + n];
+		nWartoscRC = (int)getProtokol().m_vDaneTelemetryczne[nIndeksTele].fDane[TID_SERWO1 + n];
 		strWyjscie[n].Format(_T("%d"), nWartoscRC);
 	}
 
-	m_ctlSerwo1.SetPos((int)getProtokol().m_vDaneTelemetryczne[nIndeksTele].dane[TID_SERWO1]);
-	m_ctlSerwo2.SetPos((int)getProtokol().m_vDaneTelemetryczne[nIndeksTele].dane[TID_SERWO2]);
-	m_ctlSerwo3.SetPos((int)getProtokol().m_vDaneTelemetryczne[nIndeksTele].dane[TID_SERWO3]);
-	m_ctlSerwo4.SetPos((int)getProtokol().m_vDaneTelemetryczne[nIndeksTele].dane[TID_SERWO4]);
-	m_ctlSerwo5.SetPos((int)getProtokol().m_vDaneTelemetryczne[nIndeksTele].dane[TID_SERWO5]);
-	m_ctlSerwo6.SetPos((int)getProtokol().m_vDaneTelemetryczne[nIndeksTele].dane[TID_SERWO6]);
-	m_ctlSerwo7.SetPos((int)getProtokol().m_vDaneTelemetryczne[nIndeksTele].dane[TID_SERWO7]);
-	m_ctlSerwo8.SetPos((int)getProtokol().m_vDaneTelemetryczne[nIndeksTele].dane[TID_SERWO8]);
-	m_ctlSerwo9.SetPos((int)getProtokol().m_vDaneTelemetryczne[nIndeksTele].dane[TID_SERWO9]);
-	m_ctlSerwo10.SetPos((int)getProtokol().m_vDaneTelemetryczne[nIndeksTele].dane[TID_SERWO10]);
-	m_ctlSerwo11.SetPos((int)getProtokol().m_vDaneTelemetryczne[nIndeksTele].dane[TID_SERWO11]);
-	m_ctlSerwo12.SetPos((int)getProtokol().m_vDaneTelemetryczne[nIndeksTele].dane[TID_SERWO12]);
-	m_ctlSerwo13.SetPos((int)getProtokol().m_vDaneTelemetryczne[nIndeksTele].dane[TID_SERWO13]);
-	m_ctlSerwo14.SetPos((int)getProtokol().m_vDaneTelemetryczne[nIndeksTele].dane[TID_SERWO14]);
-	m_ctlSerwo15.SetPos((int)getProtokol().m_vDaneTelemetryczne[nIndeksTele].dane[TID_SERWO15]);
-	m_ctlSerwo16.SetPos((int)getProtokol().m_vDaneTelemetryczne[nIndeksTele].dane[TID_SERWO16]);
+	m_ctlSerwo1.SetPos((int)getProtokol().m_vDaneTelemetryczne[nIndeksTele].fDane[TID_SERWO1]);
+	m_ctlSerwo2.SetPos((int)getProtokol().m_vDaneTelemetryczne[nIndeksTele].fDane[TID_SERWO2]);
+	m_ctlSerwo3.SetPos((int)getProtokol().m_vDaneTelemetryczne[nIndeksTele].fDane[TID_SERWO3]);
+	m_ctlSerwo4.SetPos((int)getProtokol().m_vDaneTelemetryczne[nIndeksTele].fDane[TID_SERWO4]);
+	m_ctlSerwo5.SetPos((int)getProtokol().m_vDaneTelemetryczne[nIndeksTele].fDane[TID_SERWO5]);
+	m_ctlSerwo6.SetPos((int)getProtokol().m_vDaneTelemetryczne[nIndeksTele].fDane[TID_SERWO6]);
+	m_ctlSerwo7.SetPos((int)getProtokol().m_vDaneTelemetryczne[nIndeksTele].fDane[TID_SERWO7]);
+	m_ctlSerwo8.SetPos((int)getProtokol().m_vDaneTelemetryczne[nIndeksTele].fDane[TID_SERWO8]);
+	m_ctlSerwo9.SetPos((int)getProtokol().m_vDaneTelemetryczne[nIndeksTele].fDane[TID_SERWO9]);
+	m_ctlSerwo10.SetPos((int)getProtokol().m_vDaneTelemetryczne[nIndeksTele].fDane[TID_SERWO10]);
+	m_ctlSerwo11.SetPos((int)getProtokol().m_vDaneTelemetryczne[nIndeksTele].fDane[TID_SERWO11]);
+	m_ctlSerwo12.SetPos((int)getProtokol().m_vDaneTelemetryczne[nIndeksTele].fDane[TID_SERWO12]);
+	m_ctlSerwo13.SetPos((int)getProtokol().m_vDaneTelemetryczne[nIndeksTele].fDane[TID_SERWO13]);
+	m_ctlSerwo14.SetPos((int)getProtokol().m_vDaneTelemetryczne[nIndeksTele].fDane[TID_SERWO14]);
+	m_ctlSerwo15.SetPos((int)getProtokol().m_vDaneTelemetryczne[nIndeksTele].fDane[TID_SERWO15]);
+	m_ctlSerwo16.SetPos((int)getProtokol().m_vDaneTelemetryczne[nIndeksTele].fDane[TID_SERWO16]);
 	UpdateData(FALSE);
 	return ERR_OK;
 }

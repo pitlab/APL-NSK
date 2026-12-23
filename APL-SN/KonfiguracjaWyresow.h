@@ -21,6 +21,7 @@ class KonfiguracjaWyresow : public CDialogEx
 public:
 	KonfiguracjaWyresow(CWnd* pParent = nullptr);   // konstruktor standardowy
 	virtual ~KonfiguracjaWyresow();
+	CAPLSNDoc* m_pDoc;
 
 // Dane okna dialogowego
 #ifdef AFX_DESIGN_TIME

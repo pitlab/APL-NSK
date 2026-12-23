@@ -95,7 +95,6 @@ public:
 		uint16_t dane16[2];
 		uint8_t dane8[4];
 	} m_unia8_32;
-	CString m_strNazwyZmiennychTele[LICZBA_ZMIENNYCH_TELEMETRYCZNYCH];
 	uint8_t m_chWyk³adnikPotêgi;
 	uint8_t m_chRodzajOkna;
 	uint8_t m_chAktywneSilniki;

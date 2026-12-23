@@ -216,7 +216,7 @@ BOOL CAPLSNApp::InitInstance()
 
 	// Włącz otwieranie za pomocą polecenia Execute DDE
 	EnableShellOpen();
-	RegisterShellFileTypes(TRUE);
+	//RegisterShellFileTypes(TRUE);	//zwraca ostrzeżenie typu: AppMsg - Warning: registration database update failed for key 'NumerycznyModelTerenu(*.asc)'
 
 
 	// Polecenia wysyłania określone w wierszu polecenia. Zwraca wartość FALSE, jeśli

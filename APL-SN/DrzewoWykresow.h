@@ -25,7 +25,7 @@ public:
 	{
 		HTREEITEM hGalazWykresow = 0;
 		std::vector<stZmienna_t> vZmienne;
-		uint8_t chTypWykresu;
+		uint8_t chTypWykresu = 0;
 	};
 
 	static std::vector<stGrupaWykresow_t> vGrupaWykresow;

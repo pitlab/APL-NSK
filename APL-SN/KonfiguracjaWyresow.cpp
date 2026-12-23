@@ -16,6 +16,7 @@
 #include <fstream>
 #include <vector>
 #include "KodyBledow.h"
+#include "APL-SNDoc.h"
 
 // Okno dialogowe KonfiguracjaWyresow
 
@@ -26,9 +27,12 @@ KonfiguracjaWyresow::KonfiguracjaWyresow(CWnd* pParent /*=nullptr*/)
 	, m_bZawieraLog(FALSE)
 	, m_strZakresMinWykresu(_T(""))
 	, m_strZakresMaxWykresu(_T(""))
+	, m_fZakresMinWykresu(0)
+	, m_fZakresMaxWykresu(0)
 {
 #ifndef _WIN32_WCE
 	EnableActiveAccessibility();
+	m_pDoc = nullptr;
 #endif
 }
 
@@ -149,7 +153,7 @@ BOOL KonfiguracjaWyresow::OnInitDialog()
 			fMax = WARTOSC_MIN;
 			for (int x = 0; x < nLiczbaDanych; x++)
 			{
-				fZmienna = getProtokol().m_vDaneTelemetryczne[x].dane[n];
+				fZmienna = getProtokol().m_vDaneTelemetryczne[x].fDane[n];
 				if (fZmienna)
 				{
 					nRozmiarZmiennej++;
@@ -163,7 +167,8 @@ BOOL KonfiguracjaWyresow::OnInitDialog()
 			//na listę wstaw tylko istniejace dane
 			if (nRozmiarZmiennej)
 			{
-				m_cListaDanych.InsertItem(nLicznikZmiennych, getKomunikacja().m_strNazwyZmiennychTele[n]);	
+				m_cListaDanych.InsertItem(nLicznikZmiennych, m_pDoc->m_strNazwyZmiennychTele[n]);
+				
 				strNapis.Format(_T("%d"), n);
 				m_cListaDanych.SetItemText(nLicznikZmiennych, LD_ID, strNapis);			//ID
 				m_cListaDanych.SetItemText(nLicznikZmiennych, LD_ZRODLO, _T("Telem"));	//Źródło
@@ -199,13 +204,12 @@ BOOL KonfiguracjaWyresow::OnInitDialog()
 	POSITION Pos = AfxGetApp()->GetFirstDocTemplatePosition();
 	CDocTemplate* pDocTmpl = AfxGetApp()->GetNextDocTemplate(Pos);
 	POSITION PosDoc = pDocTmpl->GetFirstDocPosition();	
-	CAPLSNDoc* pDoc;
 	uint8_t chNumerLogu = 1;	//0 = telemetria, log zaczyna się od 1
 
 	while (PosDoc != NULL)		//analizuj wszystkie otwarte dokumenty
 	{
-		pDoc = (CAPLSNDoc*)pDocTmpl->GetNextDoc(PosDoc);
-		nLiczbaZmiannychLogu = (int)pDoc->m_vLog.size();
+		m_pDoc = (CAPLSNDoc*)pDocTmpl->GetNextDoc(PosDoc);
+		nLiczbaZmiannychLogu = (int)m_pDoc->m_vLog.size();
 		
 
 		for (int n = 0; n < nLiczbaZmiannychLogu; n++)
@@ -214,10 +218,10 @@ BOOL KonfiguracjaWyresow::OnInitDialog()
 			nRozmiarZmiennej = 0;
 			fMin = WARTOSC_MAX;
 			fMax = WARTOSC_MIN;
-			nLiczbaDanych = (int)pDoc->m_vLog[n].vfWartosci.size();
+			nLiczbaDanych = (int)m_pDoc->m_vLog[n].vfWartosci.size();
 			for (int x = 0; x < nLiczbaDanych; x++)
 			{
-				fZmienna = pDoc->m_vLog[n].vfWartosci[x];
+				fZmienna = m_pDoc->m_vLog[n].vfWartosci[x];
 				//if (fZmienna)
 				{
 					nRozmiarZmiennej++;
@@ -230,7 +234,7 @@ BOOL KonfiguracjaWyresow::OnInitDialog()
 
 			if (nRozmiarZmiennej)
 			{
-				m_cListaDanych.InsertItem(nLicznikZmiennych, pDoc->m_vLog[n].strNazwaZmiennej);
+				m_cListaDanych.InsertItem(nLicznikZmiennych, m_pDoc->m_vLog[n].strNazwaZmiennej);
 				strNapis.Format(_T("%d"), nLicznikZmiennych);		
 				m_cListaDanych.SetItemText(nLicznikZmiennych, 1, strNapis);	//ID
 				strNapis.Format(_T("Log%d"), chNumerLogu);

@@ -10,12 +10,13 @@
 #include "ClassView.h"
 #include "Resource.h"
 #include "APL-SN.h"
-#include "CkonfigTelemetrii.h"
+#include "KonfigTelemetrii.h"
 #include "KonfiguracjaWyresow.h"
 #include "KonfigRejestratora.h"
 #include "komunikacja/Komunikacja.h"
 #include "KodyBledow.h"
 #include "komunikacja/Protokol.h"
+#include "APL-SNDoc.h"
 
 class CClassViewMenuButton : public CMFCToolBarMenuButton
 {
@@ -50,6 +51,7 @@ IMPLEMENT_SERIAL(CClassViewMenuButton, CMFCToolBarMenuButton, 1)
 
 CClassView::CClassView() noexcept
 : m_bKoniecWatkuCzekaniaNaZmianePolaczenia(FALSE)
+//, m_pDoc(NULL)
 {
 	m_nCurrSort = ID_SORTING_GROUPBYTYPE;	
 	pWskWatkuCzekaniaNaPolaczenie = AfxBeginThread((AFX_THREADPROC)WatekCzekajNaZmianePolaczenia, this, THREAD_PRIORITY_ABOVE_NORMAL, 0, 0, NULL);
@@ -145,6 +147,7 @@ void CClassView::FillClassView()
 
 	//Używam tej funkcji do przerysowania okna, więc zanim wstawi nowe drzewo to usuń wszystkie istniejące wcześniej
 	m_wndClassView.DeleteAllItems();
+	//GetActiveDocument();	//pobierz wskaźnik do klasy dokumentu
 
 	HTREEITEM hRoj = m_wndClassView.InsertItem(_T("Rój"), 0, 0);
 
@@ -175,7 +178,7 @@ void CClassView::FillClassView()
 		{
 			sOkresTele = getKomunikacja().m_cRoj.vWron[w].m_sOkresTelemetrii[n];
 			if (sOkresTele)
-				m_wndClassView.WstawZmiennaTelemetrii(n, sOkresTele, getKomunikacja().m_strNazwyZmiennychTele[n], 3, hZmienna);
+				m_wndClassView.WstawZmiennaTelemetrii(n, sOkresTele, m_pDoc->m_strNazwyZmiennychTele[n], 3, hZmienna);
 		}
 
 		hZmienna = m_wndClassView.InsertItem(_T("AHRS"), 2, 2, hZasob);
@@ -183,7 +186,7 @@ void CClassView::FillClassView()
 		{
 			sOkresTele = getKomunikacja().m_cRoj.vWron[w].m_sOkresTelemetrii[n];
 			if (sOkresTele)
-				m_wndClassView.WstawZmiennaTelemetrii(n, sOkresTele, getKomunikacja().m_strNazwyZmiennychTele[n], 3, hZmienna);
+				m_wndClassView.WstawZmiennaTelemetrii(n, sOkresTele, m_pDoc->m_strNazwyZmiennychTele[n], 3, hZmienna);
 		}
 
 		hZmienna = m_wndClassView.InsertItem(_T("Barometryczne"), 2, 2, hZasob);
@@ -191,7 +194,7 @@ void CClassView::FillClassView()
 		{
 			sOkresTele = getKomunikacja().m_cRoj.vWron[w].m_sOkresTelemetrii[n];
 			if (sOkresTele)
-				m_wndClassView.WstawZmiennaTelemetrii(n, sOkresTele, getKomunikacja().m_strNazwyZmiennychTele[n], 3, hZmienna);
+				m_wndClassView.WstawZmiennaTelemetrii(n, sOkresTele, m_pDoc->m_strNazwyZmiennychTele[n], 3, hZmienna);
 		}		
 		//m_wndClassView.Expand(hZmienna, TVE_EXPAND);
 
@@ -241,7 +244,7 @@ void CClassView::OnContextMenu(CWnd* pWnd, CPoint point)
 	}
 	//tymcasowo wyłączone do celów rozbudowy menu kontekstowego
 	/*pDrzewoTele->SetFocus();
-	CKonfigTelemetrii m_cKonfigTelemetrii;
+	KonfigTelemetrii m_cKonfigTelemetrii;
 
 	m_cKonfigTelemetrii.UstawNazweZmiennej(strNazwaZmiennej);
 	m_cKonfigTelemetrii.UstawOkresTelem(chOkres);
@@ -471,12 +474,31 @@ uint8_t CClassView::WlasciwyWatekCzekajNaZmianePolaczenia()
 			uint32_t nErr = WaitForSingleObject(getKomunikacja().m_hZdarzenieZmianaPolaczeniaWrona, INFINITE);
 			if (nErr != WAIT_TIMEOUT)
 			{
-				FillClassView();
+				//FillClassView();
 				Invalidate();
 			}
 		}
 	}
 	return ERR_OK;
+}
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+// Pobierz wskaźnik do klasy dokumentu
+// Zwraca: nic
+///////////////////////////////////////////////////////////////////////////////////////////////////
+void CClassView::GetActiveDocument()
+{
+	CMainFrame* pFrame = DYNAMIC_DOWNCAST(CMainFrame, GetParentFrame());	// <- tutaj się wywala
+	//CMainFrame* pFrame = (CMainFrame*)AfxGetMainWnd();
+	if (pFrame == nullptr)
+		return;
+
+	CView* pView = pFrame->GetActiveView();
+	if (pView == nullptr)
+		return;
+
+	m_pDoc = DYNAMIC_DOWNCAST(CAPLSNDoc, pView->GetDocument());
 }
 
 

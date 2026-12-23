@@ -62,9 +62,9 @@ CProtokol::CProtokol()
 	InitializeCriticalSection(&m_SekcjaKrytycznaPolecen);
 	InitializeCriticalSection(&m_SekcjaKrytycznaTelemetrii);
 	InitializeCriticalSection(&m_SekcjaKrytycznaFFT);
-	m_hZdarzenieRamkaPolecenGotowa = CreateEvent(NULL, false, false, _T("RamPol")); // auto-reset event, non-signalled state
-	m_hZdarzenieRamkaTelemetriiGotowa = CreateEvent(NULL, false, false, _T("RamTel")); // auto-reset event, non-signalled state
-	m_hZdarzenieRamkaFFTGotowa = CreateEvent(NULL, false, false, _T("RamFFT")); // auto-reset event, non-signalled state
+	m_hZdarzenieRamkaPolecenGotowa = CreateEvent(NULL, false, false, _T("RamkaPol")); // auto-reset event, non-signalled state
+	m_hZdarzenieRamkaTelemetriiGotowa = CreateEvent(NULL, false, false, _T("RamkaTel")); // auto-reset event, non-signalled state
+	m_hZdarzenieRamkaFFTGotowa = CreateEvent(NULL, false, false, _T("RamkaFFT")); // auto-reset event, non-signalled state
 	
 }
 
@@ -389,7 +389,7 @@ uint8_t CProtokol::WlasciwyWatekSluchajPortuEth()
 void CProtokol::AnalizujOdebraneDane(uint8_t* chDaneWe, uint32_t iOdczytano)
 {
 	int nIndeksZmiennej;		//indeks zmiennej liczony z bitów obecnoœci zmiennej w ramce
-	int nNumerZmiennejwRamce;	//para bajtów przenosz¹ca wartoœæ zmiennej
+	int nLiczbaZmiennychwRamce;	//para bajtów przenosz¹ca wartoœæ zmiennej
 	uint8_t chBity,  cErr;
 	uint8_t chZnakCzasuPoprzedniejRamki = 0;
 	stRamka_t stRamka;
@@ -406,9 +406,9 @@ void CProtokol::AnalizujOdebraneDane(uint8_t* chDaneWe, uint32_t iOdczytano)
 			{
 				EnterCriticalSection(&m_SekcjaKrytycznaTelemetrii);				
 				for (uint16_t t = 0; t< LICZBA_ZMIENNYCH_TELEMETRYCZNYCH; t++)
-					stDaneTele.dane[t] = 0;	//wyczyœæ tablicê przed wstawieniem danych
-				nNumerZmiennejwRamce = 0;
-				stDaneTele.chSubSekunda = m_chZnakCzasu;
+					stDaneTele.fDane[t] = 0;	//wyczyœæ tablicê przed wstawieniem danych
+				nLiczbaZmiennychwRamce = 0;
+				stDaneTele.cSubSekunda = m_chZnakCzasu;
 				for (uint8_t t = 0; t < LICZBA_BAJTOW_ID_TELEMETRII; t++)
 				{
 					chBity = m_chDaneWy[t];
@@ -418,24 +418,23 @@ void CProtokol::AnalizujOdebraneDane(uint8_t* chDaneWe, uint32_t iOdczytano)
 						{
 							//indeks zmiennej jest zdefiniowany przez numer ustawionego bitu identyfikacyjnego oraz offset wynikaj¹cy z numeru ramki, która definiuje jedna z MAX_INDEKSOW_TELEMETR_W_RAMCE (128) zmiennych
 							nIndeksZmiennej = b + t * 8 + ((m_chPolecenie - PK_TELEMETRIA1) * MAX_INDEKSOW_TELEMETR_W_RAMCE);
-							if (chBity & (0x01 << b))
+							if ((chBity & (0x01 << b)) && (nIndeksZmiennej < LICZBA_ZMIENNYCH_TELEMETRYCZNYCH))
 							{
-								assert(nNumerZmiennejwRamce < MAX_INDEKSOW_TELEMETR_W_RAMCE);
-								assert(nIndeksZmiennej < LICZBA_ZMIENNYCH_TELEMETRYCZNYCH);
-								fZmienna = Char2Float16(&m_chDaneWy[2 * nNumerZmiennejwRamce + LICZBA_BAJTOW_ID_TELEMETRII]);
-								stDaneTele.dane[nIndeksZmiennej] = fZmienna;
+								assert(nLiczbaZmiennychwRamce < MAX_INDEKSOW_TELEMETR_W_RAMCE);
+								fZmienna = Char2Float16(&m_chDaneWy[2 * nLiczbaZmiennychwRamce + LICZBA_BAJTOW_ID_TELEMETRII]);
+								stDaneTele.fDane[nIndeksZmiennej] = fZmienna;
 								//znajdŸ ekstrema potrzebne do skalowania wykresów
 								if ((fZmienna > m_stEkstremaTelemetrii[nIndeksZmiennej].fMax) && (fZmienna != 0.0))
 									m_stEkstremaTelemetrii[nIndeksZmiennej].fMax = fZmienna;
 								if ((fZmienna < m_stEkstremaTelemetrii[nIndeksZmiennej].fMin) && (fZmienna != 0.0))
 									m_stEkstremaTelemetrii[nIndeksZmiennej].fMin = fZmienna;
-								nNumerZmiennejwRamce++;
+								nLiczbaZmiennychwRamce++;
 							}
 						}
 					}
 				}
 				
-				if (nNumerZmiennejwRamce)	//je¿eli coœ przysz³o
+				if (nLiczbaZmiennychwRamce)	//je¿eli coœ przysz³o
 				{
 					std::lock_guard<std::mutex> lock(m_mutexDanychTelemetrii);		//w³¹cz ochronê dostêpu do danych. Wy³¹czenie nastêpuje automatycznie po wyjsciu z nawiasu klamrowego
 
@@ -445,12 +444,13 @@ void CProtokol::AnalizujOdebraneDane(uint8_t* chDaneWe, uint32_t iOdczytano)
 						size_t nIndeksWektora = m_vDaneTelemetryczne.size() - 1;
 						for (uint16_t t = 0; t < LICZBA_ZMIENNYCH_TELEMETRYCZNYCH; t++)
 						{
-							if (stDaneTele.dane[t] != 0.0f)
-								m_vDaneTelemetryczne[nIndeksWektora].dane[t] = stDaneTele.dane[t];
+							if (stDaneTele.fDane[t] != 0.0f)
+								m_vDaneTelemetryczne[nIndeksWektora].fDane[t] = stDaneTele.fDane[t];
 						}
 					}
 					else
-					{						
+					{	
+						stDaneTele.tCzas = CTime::GetCurrentTime();
 						m_vDaneTelemetryczne.push_back(stDaneTele);
 						SetEvent(m_hZdarzenieRamkaTelemetriiGotowa);		//tutaj zg³aszany jest wyj¹tek
 					}
@@ -460,7 +460,7 @@ void CProtokol::AnalizujOdebraneDane(uint8_t* chDaneWe, uint32_t iOdczytano)
 					int dupa_blada = 1;	//pu³apka na ramkê bez danych
 				}
 				chZnakCzasuPoprzedniejRamki = m_chZnakCzasu;				
-				//czyœæ dane wyjsciowe, aby dane z bie¿¹cej ramki nie by³y ponowniw analizowane w nastêpnej
+				//czyœæ dane wyjsciowe, aby dane z bie¿¹cej ramki nie by³y ponownie analizowane w nastêpnej
 				for (int n=0; n< ROZMIAR_RAMKI_UART; n++)
 					m_chDaneWy[n] = 0;
 			}

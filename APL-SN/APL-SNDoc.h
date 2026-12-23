@@ -23,7 +23,7 @@ public:
 	BOOL m_bZdjecieGotowe;
 	BOOL m_bFFTGotowe;
 	BOOL m_bOdczytanaMapaNMT;
-	float m_fWynikFFT[LICZBA_TESTOW_FFT][LICZBA_ZMIENNYCH_FFT][FFT_MAX_ROZMIAR / 2];	//wartość sygnału wyjściowego
+	float m_fWynikFFT[LICZBA_TESTOW_FFT][LICZBA_ZMIENNYCH_FFT][FFT_MAX_ROZMIAR / 2];	//wartość sygnału wyjściowego	
 
 // Przesłania
 public:
@@ -33,7 +33,7 @@ public:
 	CMapaWysokosciowaDoc m_cMapaWysokosciowa;
 	CMapaWysokosciowaDoc::stNumerycznyModelTerenu_t m_stNMT;
 	std::vector <CAnalizatorLogu::stZmiennaLogu_t> m_vLog;		//zmienna przechowująca odczytany log
-
+	CString m_strNazwyZmiennychTele[LICZBA_ZMIENNYCH_TELEMETRYCZNYCH];
 	BOOL m_bOdczytanoLog;
 
 

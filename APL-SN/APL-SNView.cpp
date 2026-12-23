@@ -595,6 +595,8 @@ void CAPLSNView::RysujWykresTelemetrii(stKonfigWykresu_t* stKonfig, std::vector<
 	int32_t nIndexRamki;
 	CD2DPointF pktfPoczatek, pktfKoniec;
 	CD2DRectF rectLegenda;
+	CAPLSNDoc* pDoc = GetDocument();
+	CString strNazwa;
 
 	int32_t nPrzesuniecieScrolla = (uint32_t)stKonfig->fHscroll;
 	if ((lLiczbaRamek > nPrzesuniecieScrolla) && nPrzesuniecieScrolla)
@@ -603,7 +605,7 @@ void CAPLSNView::RysujWykresTelemetrii(stKonfigWykresu_t* stKonfig, std::vector<
 		nIndexRamki = lLiczbaRamek - 2;
 
 	//rysuj legendę
-	CString strNazwa = getKomunikacja().m_strNazwyZmiennychTele[nIndeksZmiennej];
+	strNazwa = GetDocument()->m_strNazwyZmiennychTele[nIndeksZmiennej];
 	rectLegenda.top = (float)(stKonfig->rOknoWykresu.top + 5);
 	rectLegenda.bottom = (float)(rectLegenda.top + 20);
 	if (stKonfig->bStronaPrawa)
@@ -632,7 +634,7 @@ void CAPLSNView::RysujWykresTelemetrii(stKonfigWykresu_t* stKonfig, std::vector<
 	//znajdź ostatnią istniejacą zmienną. Może jej nie być w ostatniej ramce, ze względu na różne okresy telemerii
 	do
 	{	
-		fZmienna = (*vDaneTele)[nIndexRamki--].dane[nIndeksZmiennej];
+		fZmienna = (*vDaneTele)[nIndexRamki--].fDane[nIndeksZmiennej];
 	} while (!fZmienna && nIndexRamki);
 	
 	//jeżeli cofając się do początku nie znajdzie żadnej zmiennej to zakończ rysowanie
@@ -655,7 +657,7 @@ void CAPLSNView::RysujWykresTelemetrii(stKonfigWykresu_t* stKonfig, std::vector<
 
 	do    //sprawdzaj wektor ramki od końca aż napełni się wykres
 	{
-		fZmienna = (*vDaneTele)[nIndexRamki--].dane[nIndeksZmiennej];	//tutaj nastepuje wyjątek a wartość zmiennej sięga do kosmosu
+		fZmienna = (*vDaneTele)[nIndexRamki--].fDane[nIndeksZmiennej];	//tutaj nastepuje wyjątek a wartość zmiennej sięga do kosmosu
 		if (fZmienna)
 		{
 			pktfKoniec.x += stKonfig->fSkalaX;
@@ -1487,6 +1489,7 @@ void CAPLSNView::OnDropFiles(HDROP hDropInfo)
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 void CAPLSNView::OnKonfigWykresow()
 {
+	m_cKonfiguracjaWykresow.m_pDoc = GetDocument();	//pobierz wskaźnik do dokumentu aby móc odczytać nazwy zmiennych
 	m_cKonfiguracjaWykresow.DoModal();
 }
 
@@ -1509,6 +1512,7 @@ void CAPLSNView::OnUpdateKonfigWykresow(CCmdUI* pCmdUI)
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 void CAPLSNView::OnKonfigTelemetrii()
 {
+	m_cKonfigTelemetrii.m_pDoc = GetDocument();
 	m_cKonfigTelemetrii.DoModal();
 }
 

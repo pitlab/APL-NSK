@@ -1,10 +1,11 @@
 ﻿#pragma once
+#include "APL-SNDoc.h"
 
 #define DLUGOSC_NAZWY_ZMIENNEJ_TELEMETRII	30
 #define ILOSC_OKRESOW				15
 #define MAX_OKRES_TELEMETRII		5000	//maksymalny okres pozwalajacy uzyskać częstotliwość telemetri 1/50s = 0,02Hz
 
-// Okno dialogowe CKonfigTelemetrii
+// Okno dialogowe KonfigTelemetrii
 
 class KonfigTelemetrii : public CDialogEx
 {
@@ -17,6 +18,7 @@ public:
 	void UstawNazweZmiennej(CString nazwa) { m_strNazwaZmiennej = nazwa; };
 	void UstawOkresTelem(uint8_t chOkres) { m_nOkres = chOkres; };
 	void UstawIndeksDronaWRoju(int nIndeks) { m_nIndeksDronaWRoju = nIndeks; };
+	CAPLSNDoc* m_pDoc;
 
 // Dane okna dialogowego
 #ifdef AFX_DESIGN_TIME
